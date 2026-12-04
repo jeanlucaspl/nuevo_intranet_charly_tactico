@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Search, UserCheck, UserX, Pencil, Trash2, Brain } from 'lucide-react'
+import { Search, UserCheck, UserX, Pencil, Trash2, Brain, PowerOff } from 'lucide-react'
 import { toast } from 'sonner'
 import type { Alumno } from '@/lib/types'
 
@@ -37,15 +37,18 @@ export function AlumnosCliente() {
     return () => clearTimeout(t)
   }, [fetchAlumnos])
 
-  async function handleDarBaja(id: string, nombre: string) {
-    if (!confirm(`¿Eliminar a ${nombre}? Esta acción no se puede deshacer.`)) return
+  async function handleDesactivar(id: string, nombre: string) {
+    if (!confirm(`¿Desactivar a ${nombre}?`)) return
     const res = await fetch(`/api/alumnos/${id}`, { method: 'DELETE' })
-    if (res.ok) {
-      toast.success(`${nombre} eliminado`)
-      fetchAlumnos()
-    } else {
-      toast.error('Error al eliminar')
-    }
+    if (res.ok) { toast.success(`${nombre} desactivado`); fetchAlumnos() }
+    else toast.error('Error al desactivar')
+  }
+
+  async function handleEliminar(id: string, nombre: string) {
+    if (!confirm(`¿Eliminar a ${nombre} definitivamente? Esta acción no se puede deshacer.`)) return
+    const res = await fetch(`/api/alumnos/${id}?hard=true`, { method: 'DELETE' })
+    if (res.ok) { toast.success(`${nombre} eliminado`); fetchAlumnos() }
+    else toast.error('Error al eliminar')
   }
 
   return (
@@ -176,13 +179,20 @@ export function AlumnosCliente() {
                       </button>
                       {a.activo && (
                         <button
-                          onClick={() => handleDarBaja(a.id, `${a.nombre} ${a.apellido}`)}
-                          className="p-1.5 rounded hover:bg-red-50 text-zinc-400 hover:text-red-500 transition-colors"
-                          title="Dar de baja"
+                          onClick={() => handleDesactivar(a.id, `${a.nombre} ${a.apellido}`)}
+                          className="p-1.5 rounded hover:bg-amber-50 text-zinc-400 hover:text-amber-500 transition-colors"
+                          title="Desactivar"
                         >
-                          <Trash2 className="size-3.5" />
+                          <PowerOff className="size-3.5" />
                         </button>
                       )}
+                      <button
+                        onClick={() => handleEliminar(a.id, `${a.nombre} ${a.apellido}`)}
+                        className="p-1.5 rounded hover:bg-red-50 text-zinc-400 hover:text-red-500 transition-colors"
+                        title="Eliminar definitivamente"
+                      >
+                        <Trash2 className="size-3.5" />
+                      </button>
                     </div>
                   </td>
                 </tr>

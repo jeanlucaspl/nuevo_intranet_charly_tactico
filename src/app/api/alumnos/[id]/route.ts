@@ -18,12 +18,17 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
   return NextResponse.json(data)
 }
 
-// DELETE /api/alumnos/[id]  — borrado real
-export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+// DELETE /api/alumnos/[id]?hard=true  — borrado real
+// DELETE /api/alumnos/[id]            — desactivar (activo = false)
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
+  const hard = new URL(req.url).searchParams.get('hard') === 'true'
   const sb = createServerClient()
 
-  const { error } = await sb.from('alumnos').delete().eq('id', id)
+  const { error } = hard
+    ? await sb.from('alumnos').delete().eq('id', id)
+    : await sb.from('alumnos').update({ activo: false }).eq('id', id)
+
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   return NextResponse.json({ ok: true })
 }
