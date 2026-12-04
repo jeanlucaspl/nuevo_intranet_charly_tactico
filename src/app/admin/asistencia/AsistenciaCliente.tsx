@@ -80,7 +80,7 @@ export function AsistenciaCliente() {
     setFacingMode(nuevo)
     streamRef.current?.getTracks().forEach(t => t.stop())
     streamRef.current = null
-    await new Promise(r => setTimeout(r, 300))
+    await new Promise(r => setTimeout(r, 600))
     await iniciarCamara(nuevo)
   }
 

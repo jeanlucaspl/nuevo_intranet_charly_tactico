@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, useCallback } from 'react'
+import { useRef, useState, useCallback, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -30,6 +30,11 @@ export function NuevoAlumnoForm() {
   const [faceStatus, setFaceStatus]     = useState<FaceStatus>('idle')
   const [saving, setSaving]             = useState(false)
   const [facingMode, setFacingMode]     = useState<'environment' | 'user'>('environment')
+
+  // Liberar cámara al desmontar
+  useEffect(() => {
+    return () => { streamRef.current?.getTracks().forEach(t => t.stop()) }
+  }, [])
 
   // Campos del formulario
   const [form, setForm] = useState({
