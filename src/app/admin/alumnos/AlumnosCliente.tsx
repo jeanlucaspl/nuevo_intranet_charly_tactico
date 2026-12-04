@@ -38,13 +38,13 @@ export function AlumnosCliente() {
   }, [fetchAlumnos])
 
   async function handleDarBaja(id: string, nombre: string) {
-    if (!confirm(`¿Dar de baja a ${nombre}?`)) return
+    if (!confirm(`¿Eliminar a ${nombre}? Esta acción no se puede deshacer.`)) return
     const res = await fetch(`/api/alumnos/${id}`, { method: 'DELETE' })
     if (res.ok) {
-      toast.success(`${nombre} dado de baja`)
+      toast.success(`${nombre} eliminado`)
       fetchAlumnos()
     } else {
-      toast.error('Error al dar de baja')
+      toast.error('Error al eliminar')
     }
   }
 
