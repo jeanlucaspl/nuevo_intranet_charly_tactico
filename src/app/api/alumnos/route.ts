@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
   const sb = createServerClient()
   let query = sb
     .from('alumnos')
-    .select('id, nombre, apellido, dni, turno, escuela, foto_url, activo, creado_en')
+    .select('id, nombre, apellido, dni, turno, escuela, foto_url, activo, creado_en, face_embedding')
     .order('apellido')
 
   if (activo !== 'todos') query = query.eq('activo', activo === 'true')
