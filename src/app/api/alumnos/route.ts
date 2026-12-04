@@ -58,11 +58,11 @@ export async function POST(request: NextRequest) {
     const filename = `${Date.now()}_${(dni || 'sin-dni').replace(/\s/g, '')}.jpg`
 
     const { error: storageError } = await sb.storage
-      .from('alumnos-fotos')
+      .from('fotos-alumnos')
       .upload(filename, foto, { contentType: 'image/jpeg', upsert: false })
 
     if (!storageError) {
-      const { data: urlData } = sb.storage.from('alumnos-fotos').getPublicUrl(filename)
+      const { data: urlData } = sb.storage.from('fotos-alumnos').getPublicUrl(filename)
       foto_url = urlData.publicUrl
 
       // Llamar al servidor Python para extraer el embedding facial
