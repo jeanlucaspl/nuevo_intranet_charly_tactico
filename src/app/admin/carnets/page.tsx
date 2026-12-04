@@ -5,13 +5,15 @@ import { Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { CarnetViewer } from './CarnetViewer'
-import type { Alumno } from '@/lib/types'
+import type { Alumno, Apoderado } from '@/lib/types'
+
+type AlumnoConApoderados = Alumno & { apoderados?: Apoderado[] }
 
 export default function CarnetsPage() {
-  const [alumnos, setAlumnos] = useState<Alumno[]>([])
+  const [alumnos, setAlumnos] = useState<AlumnoConApoderados[]>([])
   const [loading, setLoading] = useState(true)
   const [q, setQ] = useState('')
-  const [selected, setSelected] = useState<Alumno | null>(null)
+  const [selected, setSelected] = useState<AlumnoConApoderados | null>(null)
 
   useEffect(() => {
     const t = setTimeout(async () => {
