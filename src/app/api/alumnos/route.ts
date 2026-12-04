@@ -43,7 +43,9 @@ export async function POST(request: NextRequest) {
   const escuela         = form.get('escuela') as string | null
   const talla_uniforme  = form.get('talla_uniforme') as string | null
   const direccion       = form.get('direccion') as string | null
-  const foto            = form.get('foto') as File | null
+  const foto                = form.get('foto') as File | null
+  const faceEmbeddingRaw    = form.get('face_embedding') as string | null
+  const faceEmbeddingClient = faceEmbeddingRaw ? JSON.parse(faceEmbeddingRaw) as number[] : null
 
   if (!nombre || !apellido) {
     return NextResponse.json({ error: 'Nombre y apellido son obligatorios' }, { status: 400 })
@@ -51,7 +53,7 @@ export async function POST(request: NextRequest) {
 
   const sb = createServerClient()
   let foto_url: string | null = null
-  let face_embedding: number[] | null = null
+  let face_embedding: number[] | null = faceEmbeddingClient
 
   // 1. Subir foto a Storage y registrar cara en FastAPI
   if (foto && foto.size > 0) {
@@ -65,8 +67,8 @@ export async function POST(request: NextRequest) {
       const { data: urlData } = sb.storage.from('fotos-alumnos').getPublicUrl(filename)
       foto_url = urlData.publicUrl
 
-      // Llamar al servidor Python para extraer el embedding facial
-      try {
+      // Llamar al servidor Python solo si el browser no mandó embedding
+      if (face_embedding) { /* ya viene del browser */ } else try {
         const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000'
         const faceForm = new FormData()
         faceForm.append('foto', foto)

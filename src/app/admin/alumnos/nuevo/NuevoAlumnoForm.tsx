@@ -28,6 +28,7 @@ export function NuevoAlumnoForm() {
   const [fotoBlob, setFotoBlob]         = useState<Blob | null>(null)
   const [fotoPreview, setFotoPreview]   = useState<string | null>(null)
   const [faceStatus, setFaceStatus]     = useState<FaceStatus>('idle')
+  const [faceEmbedding, setFaceEmbedding] = useState<number[] | null>(null)
   const [saving, setSaving]             = useState(false)
   const [facingMode, setFacingMode]     = useState<'environment' | 'user'>('environment')
 
@@ -80,6 +81,7 @@ export function NuevoAlumnoForm() {
       setFotoBlob(null)
       setFotoPreview(null)
       setFaceStatus('idle')
+      setFaceEmbedding(null)
     } catch (err: unknown) {
       const msg = err instanceof Error && err.name === 'NotReadableError'
         ? 'La cámara está en uso por otra página. Recargá el navegador.'
@@ -144,6 +146,8 @@ export function NuevoAlumnoForm() {
         signal: AbortSignal.timeout(15000),
       })
       if (res.ok) {
+        const data = await res.json()
+        if (data.embedding) setFaceEmbedding(data.embedding)
         setFaceStatus('ok')
       } else {
         const err = await res.json()
@@ -168,6 +172,7 @@ export function NuevoAlumnoForm() {
     setSaving(true)
     const fd = new FormData()
     Object.entries(form).forEach(([k, v]) => { if (v) fd.append(k, v) })
+    if (faceEmbedding) fd.append('face_embedding', JSON.stringify(faceEmbedding))
     if (fotoBlob) fd.append('foto', fotoBlob, 'foto.jpg')
     const apoderadosValidos = apoderados.filter(a => a.nombre.trim())
     if (apoderadosValidos.length) fd.append('apoderados', JSON.stringify(apoderadosValidos))
