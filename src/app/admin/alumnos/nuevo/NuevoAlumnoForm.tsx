@@ -190,9 +190,7 @@ export function NuevoAlumnoForm() {
         <div className="flex gap-6 items-start">
           {/* Vista previa / cámara */}
           <div className="relative w-40 h-40 rounded-xl bg-zinc-100 overflow-hidden border border-zinc-200 shrink-0 flex items-center justify-center">
-            {camaraActiva && (
-              <video ref={videoRef} className="absolute inset-0 w-full h-full object-cover" muted playsInline />
-            )}
+            <video ref={videoRef} className={`absolute inset-0 w-full h-full object-cover ${camaraActiva ? '' : 'hidden'}`} muted playsInline />
             {fotoPreview && !camaraActiva && (
               <img src={fotoPreview} className="absolute inset-0 w-full h-full object-cover" alt="foto" />
             )}

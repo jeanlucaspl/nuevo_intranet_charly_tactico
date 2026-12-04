@@ -65,14 +65,22 @@ export function AsistenciaCliente() {
         videoRef.current.srcObject = stream
         await videoRef.current.play()
       }
-    } catch {
-      setCamError('No se pudo acceder a la cámara. Revisá los permisos del navegador.')
+    } catch (e: unknown) {
+      const name = e instanceof Error ? e.name : ''
+      setCamError(
+        name === 'NotReadableError'
+          ? 'La cámara está en uso. Intentá de nuevo en un momento.'
+          : 'No se pudo acceder a la cámara. Revisá los permisos del navegador.'
+      )
     }
   }, [facingMode])
 
   async function girarCamara() {
     const nuevo = facingMode === 'environment' ? 'user' : 'environment'
     setFacingMode(nuevo)
+    streamRef.current?.getTracks().forEach(t => t.stop())
+    streamRef.current = null
+    await new Promise(r => setTimeout(r, 300))
     await iniciarCamara(nuevo)
   }
 
