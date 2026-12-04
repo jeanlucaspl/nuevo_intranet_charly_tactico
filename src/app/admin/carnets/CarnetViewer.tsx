@@ -25,7 +25,7 @@ export function CarnetViewer({ alumno }: Props) {
     const canvas = await html2canvas(carnetRef.current, {
       scale: 3,
       useCORS: true,
-      backgroundColor: null,
+      backgroundColor: '#ffffff',
     })
     const link = document.createElement('a')
     link.download = `carnet_${alumno.apellido}_${alumno.nombre}.png`.replace(/\s+/g, '_')
@@ -40,71 +40,95 @@ export function CarnetViewer({ alumno }: Props) {
     : alumno.escuela ?? 'Postulante PNP'
 
   const cadeteLabel = alumno.sexo === 'F' ? 'CADETA' : 'CADETE'
-
   const apoderado = alumno.apoderados?.[0] ?? null
   const matricula = `CHT-${new Date(alumno.creado_en).getFullYear()}-${alumno.id.slice(0, 6).toUpperCase()}`
 
   return (
     <div className="flex flex-col items-center gap-4">
 
-      {/* Carnet — proporción CR80: 85.6×54mm → 642×405px en pantalla */}
+      {/* Carnet — CR80: 85.6×54mm → 642×405px */}
       <div
         ref={carnetRef}
         style={{
           width: 642,
           height: 405,
-          borderRadius: 10,
+          borderRadius: 8,
           overflow: 'hidden',
-          fontFamily: '"Arial Black", Arial, sans-serif',
+          fontFamily: 'Arial, sans-serif',
           position: 'relative',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
-          background: 'linear-gradient(145deg, #1a2d0a 0%, #243b10 60%, #1a2d0a 100%)',
+          boxShadow: '0 4px 24px rgba(0,0,0,0.25)',
+          background: '#ffffff',
+          border: '1px solid #ccc',
         }}
       >
-        {/* Patrón hexagonal de fondo */}
-        <svg style={{ position: 'absolute', inset: 0, opacity: 0.07 }} width="642" height="405">
+
+        {/* ── Marca de agua diagonal ── */}
+        <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
           <defs>
-            <pattern id="hex" x="0" y="0" width="40" height="46" patternUnits="userSpaceOnUse">
-              <polygon points="20,2 38,13 38,33 20,44 2,33 2,13" fill="none" stroke="#c8a800" strokeWidth="1"/>
+            <pattern id="wm" x="0" y="0" width="220" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+              <text
+                x="10" y="50"
+                fill="#1a5c0a"
+                fillOpacity="0.07"
+                fontSize="13"
+                fontWeight="bold"
+                fontFamily="Arial, sans-serif"
+                letterSpacing="2"
+              >
+                CHARLY TÁCTICO TEDAX
+              </text>
             </pattern>
           </defs>
-          <rect width="642" height="405" fill="url(#hex)"/>
+          <rect width="642" height="405" fill="url(#wm)" />
         </svg>
 
-        {/* Barra superior negra */}
+        {/* ── Adornos esquinas ── */}
+        <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
+          {/* esquina sup-izq */}
+          <line x1="6" y1="52" x2="6" y2="18" stroke="#1a5c0a" strokeWidth="2.5"/>
+          <line x1="6" y1="18" x2="38" y2="18" stroke="#1a5c0a" strokeWidth="2.5"/>
+          {/* esquina sup-der */}
+          <line x1="636" y1="52" x2="636" y2="18" stroke="#1a5c0a" strokeWidth="2.5"/>
+          <line x1="636" y1="18" x2="604" y2="18" stroke="#1a5c0a" strokeWidth="2.5"/>
+          {/* esquina inf-izq */}
+          <line x1="6" y1="353" x2="6" y2="387" stroke="#1a5c0a" strokeWidth="2.5"/>
+          <line x1="6" y1="387" x2="38" y2="387" stroke="#1a5c0a" strokeWidth="2.5"/>
+          {/* esquina inf-der */}
+          <line x1="636" y1="353" x2="636" y2="387" stroke="#1a5c0a" strokeWidth="2.5"/>
+          <line x1="636" y1="387" x2="604" y2="387" stroke="#1a5c0a" strokeWidth="2.5"/>
+        </svg>
+
+        {/* ── Barra superior ── */}
         <div style={{
-          position: 'absolute', top: 0, left: 0, right: 0, height: 50,
-          background: '#0a0f04',
+          position: 'absolute', top: 0, left: 0, right: 0, height: 52,
+          background: 'linear-gradient(90deg, #0f2d06 0%, #1a4a0a 60%, #0f2d06 100%)',
           borderBottom: '3px solid #c8a800',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '0 20px',
+          padding: '0 18px',
         }}>
           <div>
-            <div style={{ color: '#c8a800', fontSize: 10, fontWeight: 900, letterSpacing: 2, lineHeight: 1.2 }}>ACADEMIA PRE-CADETES</div>
-            <div style={{ color: '#ffffff', fontSize: 13, fontWeight: 900, letterSpacing: 3, lineHeight: 1.2 }}>CHARLY TÁCTICO</div>
+            <div style={{ color: '#c8a800', fontSize: 10, fontWeight: 700, letterSpacing: 2.5, lineHeight: 1.3 }}>
+              ACADEMIA PRE-CADETES
+            </div>
+            <div style={{ color: '#ffffff', fontSize: 14, fontWeight: 900, letterSpacing: 3, lineHeight: 1.2 }}>
+              CHARLY TÁCTICO
+            </div>
           </div>
           <div style={{ textAlign: 'right' }}>
             <div style={{ color: '#c8a800', fontSize: 10, fontWeight: 700, letterSpacing: 1 }}>TARAPOTO, PERÚ</div>
-            <div style={{ color: '#5a7a3a', fontSize: 8, letterSpacing: 1 }}>SAN MARTÍN</div>
+            <div style={{ color: '#a0c080', fontSize: 8, letterSpacing: 1 }}>SAN MARTÍN</div>
           </div>
         </div>
 
-        {/* Líneas decorativas diagonales */}
-        <svg style={{ position: 'absolute', top: 50, left: 0, opacity: 0.15 }} width="642" height="355">
-          {[0,1,2,3,4].map(i => (
-            <line key={i} x1={-50 + i*180} y1="0" x2={150 + i*180} y2="355" stroke="#c8a800" strokeWidth="12"/>
-          ))}
-        </svg>
-
-        {/* Foto del alumno */}
+        {/* ── Foto ── */}
         <div style={{
-          position: 'absolute', top: 68, left: 20,
-          width: 152, height: 192,
-          border: '3px solid #c8a800',
+          position: 'absolute', top: 68, left: 18,
+          width: 150, height: 192,
+          border: '2px solid #1a5c0a',
           borderRadius: 4,
           overflow: 'hidden',
-          background: '#0a0f04',
-          boxShadow: '0 0 0 1px #0a0f04, 0 0 0 4px #c8a800',
+          background: '#e8e8e8',
+          boxShadow: '0 0 0 3px #c8a800',
         }}>
           {alumno.foto_url ? (
             <img
@@ -114,105 +138,112 @@ export function CarnetViewer({ alumno }: Props) {
               crossOrigin="anonymous"
             />
           ) : (
-            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c8a800', fontSize: 11 }}>
+            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#888', fontSize: 11 }}>
               SIN FOTO
             </div>
           )}
         </div>
 
-        {/* Badge CADETE/CADETA debajo de la foto */}
+        {/* Badge CADETE bajo la foto */}
         <div style={{
-          position: 'absolute', top: 272, left: 20, width: 152, height: 24,
-          background: '#c8a800',
-          borderRadius: '0 0 4px 4px',
+          position: 'absolute', top: 272, left: 18, width: 150, height: 22,
+          background: '#1a4a0a',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
+          borderRadius: '0 0 4px 4px',
         }}>
-          <span style={{ color: '#0a0f04', fontSize: 10, fontWeight: 900, letterSpacing: 1 }}>
-            {cadeteLabel}
-          </span>
+          <span style={{ color: '#c8a800', fontSize: 10, fontWeight: 900, letterSpacing: 1.5 }}>{cadeteLabel}</span>
         </div>
 
-        {/* N° de matrícula debajo del badge */}
-        <div style={{ position: 'absolute', top: 302, left: 20, width: 152, textAlign: 'center' }}>
-          <div style={{ color: '#5a7a3a', fontSize: 7, letterSpacing: 1, marginBottom: 2 }}>N° MATRÍCULA</div>
-          <div style={{ color: '#c8a800', fontSize: 9, fontWeight: 900, fontFamily: 'monospace', letterSpacing: 1 }}>
+        {/* Matrícula bajo el badge */}
+        <div style={{ position: 'absolute', top: 300, left: 18, width: 150, textAlign: 'center' }}>
+          <div style={{ color: '#888', fontSize: 7, letterSpacing: 1, marginBottom: 2 }}>N° MATRÍCULA</div>
+          <div style={{ color: '#1a4a0a', fontSize: 9, fontWeight: 900, fontFamily: 'monospace', letterSpacing: 1 }}>
             {matricula}
           </div>
         </div>
 
-        {/* Datos del alumno — derecha */}
-        <div style={{ position: 'absolute', top: 60, left: 196, right: 16, bottom: 44 }}>
+        {/* Línea vertical separadora */}
+        <div style={{
+          position: 'absolute', top: 60, left: 185, width: 1, bottom: 42,
+          background: 'linear-gradient(to bottom, #c8a800, #1a5c0a66, #c8a800)',
+        }} />
+
+        {/* ── Datos derecha ── */}
+        <div style={{ position: 'absolute', top: 60, left: 196, right: 14, bottom: 42 }}>
 
           {/* Nombre */}
-          <div style={{ marginBottom: 10 }}>
-            <div style={{ color: '#c8a800', fontSize: 8, letterSpacing: 2, marginBottom: 1 }}>APELLIDOS Y NOMBRES</div>
-            <div style={{ color: '#ffffff', fontSize: 15, fontWeight: 900, letterSpacing: 0.5, lineHeight: 1.2, textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
+          <div style={{ marginBottom: 9, paddingBottom: 7, borderBottom: '1px solid #e0e0e0' }}>
+            <div style={{ color: '#1a5c0a', fontSize: 7.5, fontWeight: 700, letterSpacing: 2, marginBottom: 2 }}>
+              APELLIDOS Y NOMBRES
+            </div>
+            <div style={{ color: '#111', fontSize: 15, fontWeight: 900, letterSpacing: 0.3, lineHeight: 1.2 }}>
               {nombreCompleto}
             </div>
           </div>
 
           {/* DNI + Fecha nacimiento */}
-          <div style={{ display: 'flex', gap: 20, marginBottom: 10 }}>
+          <div style={{ display: 'flex', gap: 18, marginBottom: 8 }}>
             <div>
-              <div style={{ color: '#c8a800', fontSize: 8, letterSpacing: 2, marginBottom: 1 }}>DNI</div>
-              <div style={{ color: '#ffffff', fontSize: 13, fontWeight: 700, fontFamily: 'monospace', letterSpacing: 2 }}>
-                {alumno.dni ?? '— — — — — — — —'}
+              <div style={{ color: '#1a5c0a', fontSize: 7.5, fontWeight: 700, letterSpacing: 2, marginBottom: 1 }}>DNI</div>
+              <div style={{ color: '#111', fontSize: 13, fontWeight: 700, fontFamily: 'monospace', letterSpacing: 2 }}>
+                {alumno.dni ?? '— — — — — —'}
               </div>
             </div>
             <div>
-              <div style={{ color: '#c8a800', fontSize: 8, letterSpacing: 2, marginBottom: 1 }}>F. NACIMIENTO</div>
-              <div style={{ color: '#ffffff', fontSize: 12, fontWeight: 700 }}>
+              <div style={{ color: '#1a5c0a', fontSize: 7.5, fontWeight: 700, letterSpacing: 2, marginBottom: 1 }}>F. NACIMIENTO</div>
+              <div style={{ color: '#111', fontSize: 12, fontWeight: 700 }}>
                 {formatFecha(alumno.fecha_nacimiento)}
               </div>
             </div>
           </div>
 
           {/* Postula a */}
-          <div style={{ marginBottom: 10 }}>
-            <div style={{ color: '#c8a800', fontSize: 8, letterSpacing: 2, marginBottom: 1 }}>POSTULA A</div>
-            <div style={{ color: '#e0e0e0', fontSize: 12, fontWeight: 700, letterSpacing: 0.5 }}>
-              {escuelaLabel}
-            </div>
+          <div style={{ marginBottom: 8 }}>
+            <div style={{ color: '#1a5c0a', fontSize: 7.5, fontWeight: 700, letterSpacing: 2, marginBottom: 1 }}>POSTULA A</div>
+            <div style={{ color: '#222', fontSize: 11.5, fontWeight: 700 }}>{escuelaLabel}</div>
           </div>
 
           {/* Fecha de alta */}
-          <div style={{ marginBottom: 10 }}>
-            <div style={{ color: '#c8a800', fontSize: 8, letterSpacing: 2, marginBottom: 1 }}>FECHA DE ALTA</div>
-            <div style={{ color: '#e0e0e0', fontSize: 12, fontWeight: 700 }}>
-              {formatFecha(alumno.creado_en)}
-            </div>
+          <div style={{ marginBottom: 8 }}>
+            <div style={{ color: '#1a5c0a', fontSize: 7.5, fontWeight: 700, letterSpacing: 2, marginBottom: 1 }}>FECHA DE ALTA</div>
+            <div style={{ color: '#222', fontSize: 11.5, fontWeight: 700 }}>{formatFecha(alumno.creado_en)}</div>
           </div>
 
-          {/* Línea separadora */}
-          <div style={{ width: '100%', height: 1, background: 'linear-gradient(to right, #c8a800, transparent)', marginBottom: 10 }} />
+          {/* Separador */}
+          <div style={{ width: '100%', height: 1, background: '#e0e0e0', marginBottom: 8 }} />
 
           {/* Apoderado */}
           <div>
-            <div style={{ color: '#c8a800', fontSize: 8, letterSpacing: 2, marginBottom: 1 }}>APODERADO</div>
+            <div style={{ color: '#1a5c0a', fontSize: 7.5, fontWeight: 700, letterSpacing: 2, marginBottom: 2 }}>APODERADO</div>
             {apoderado ? (
-              <div style={{ display: 'flex', gap: 16, alignItems: 'baseline' }}>
-                <div style={{ color: '#ffffff', fontSize: 12, fontWeight: 700 }}>{apoderado.nombre}</div>
+              <div>
+                <div style={{ color: '#111', fontSize: 11.5, fontWeight: 700, lineHeight: 1.3 }}>{apoderado.nombre}</div>
                 {apoderado.telefono && (
-                  <div style={{ color: '#c8a800', fontSize: 11, fontFamily: 'monospace', letterSpacing: 1 }}>{apoderado.telefono}</div>
+                  <div style={{ color: '#1a5c0a', fontSize: 11, fontFamily: 'monospace', letterSpacing: 1, marginTop: 1 }}>
+                    {apoderado.telefono}
+                  </div>
                 )}
               </div>
             ) : (
-              <div style={{ color: '#5a7a3a', fontSize: 11 }}>—</div>
+              <div style={{ color: '#aaa', fontSize: 11 }}>—</div>
             )}
           </div>
 
         </div>
 
-        {/* Barra inferior */}
+        {/* ── Barra inferior ── */}
         <div style={{
-          position: 'absolute', bottom: 0, left: 0, right: 0, height: 38,
-          background: '#0a0f04',
+          position: 'absolute', bottom: 0, left: 0, right: 0, height: 36,
+          background: 'linear-gradient(90deg, #0f2d06 0%, #1a4a0a 60%, #0f2d06 100%)',
           borderTop: '3px solid #c8a800',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
+          gap: 8,
         }}>
-          <span style={{ color: '#c8a800', fontSize: 9, fontWeight: 900, letterSpacing: 3, textTransform: 'uppercase' }}>
-            &ldquo; El primer error es el último &rdquo;
+          <span style={{ color: '#c8a800', fontSize: 8, opacity: 0.6 }}>✦</span>
+          <span style={{ color: '#c8a800', fontSize: 9, fontWeight: 700, letterSpacing: 2.5 }}>
+            &ldquo; EL PRIMER ERROR ES EL ÚLTIMO &rdquo;
           </span>
+          <span style={{ color: '#c8a800', fontSize: 8, opacity: 0.6 }}>✦</span>
         </div>
 
       </div>
