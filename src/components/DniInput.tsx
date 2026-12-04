@@ -32,7 +32,8 @@ export function DniInput({ value, onChange, onFound, placeholder = '12345678', c
     setLoading(true)
     setEncontrado(false)
     try {
-      const res = await fetch(`/api/buscar-dni?dni=${value}`)
+      const cfUrl = 'https://madera-labrada-dni.jeanlucaspl-2015.workers.dev'
+      const res = await fetch(`${cfUrl}?dni=${value}`)
       const data = await res.json()
       if (!res.ok) {
         toast.error(data.error ?? 'DNI no encontrado')
