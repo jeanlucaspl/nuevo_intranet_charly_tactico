@@ -110,8 +110,8 @@ export function CarnetViewer({ alumno }: Props) {
             <div style={{ color: '#c8a800', fontSize: 10, fontWeight: 700, letterSpacing: 2.5, lineHeight: 1.3 }}>
               ACADEMIA PRE-CADETES
             </div>
-            <div style={{ color: '#ffffff', fontSize: 14, fontWeight: 900, letterSpacing: 3, lineHeight: 1.2 }}>
-              CHARLY TÁCTICO
+            <div style={{ color: '#ffffff', fontSize: 13, fontWeight: 900, letterSpacing: 2.5, lineHeight: 1.2 }}>
+              CHARLY TÁCTICO TEDAX
             </div>
           </div>
           <div style={{ textAlign: 'right' }}>
