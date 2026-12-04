@@ -8,29 +8,25 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton'
 import { Search, UserCheck, UserX, Pencil, Trash2, Brain, PowerOff } from 'lucide-react'
 import { toast } from 'sonner'
-import type { Alumno } from '@/lib/types'
+import type { Alumno, Apoderado } from '@/lib/types'
 
-const TURNO_LABEL: Record<string, string> = {
-  mañana: 'Mañana', tarde: 'Tarde', noche: 'Noche'
-}
+type AlumnoConApoderados = Alumno & { apoderados?: Apoderado[] }
 
 export function AlumnosCliente() {
   const router = useRouter()
-  const [alumnos, setAlumnos]   = useState<Alumno[]>([])
+  const [alumnos, setAlumnos]   = useState<AlumnoConApoderados[]>([])
   const [loading, setLoading]   = useState(true)
   const [q, setQ]               = useState('')
-  const [turno, setTurno]       = useState('todos')
   const [activo, setActivo]     = useState('true')
 
   const fetchAlumnos = useCallback(async () => {
     setLoading(true)
     const params = new URLSearchParams({ q, activo })
-    if (turno !== 'todos') params.set('turno', turno)
     const res = await fetch(`/api/alumnos?${params}`)
     const data = await res.json()
     setAlumnos(Array.isArray(data) ? data : [])
     setLoading(false)
-  }, [q, turno, activo])
+  }, [q, activo])
 
   useEffect(() => {
     const t = setTimeout(fetchAlumnos, 300)
@@ -64,17 +60,6 @@ export function AlumnosCliente() {
             className="pl-9 bg-white"
           />
         </div>
-        <Select value={turno} onValueChange={v => setTurno(v ?? '')}>
-          <SelectTrigger className="w-36 bg-white">
-            <SelectValue placeholder="Turno" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="todos">Todos los turnos</SelectItem>
-            <SelectItem value="mañana">Mañana</SelectItem>
-            <SelectItem value="tarde">Tarde</SelectItem>
-            <SelectItem value="noche">Noche</SelectItem>
-          </SelectContent>
-        </Select>
         <Select value={activo} onValueChange={v => setActivo(v ?? 'true')}>
           <SelectTrigger className="w-32 bg-white">
             <SelectValue />
@@ -94,7 +79,10 @@ export function AlumnosCliente() {
             <tr className="border-b border-zinc-100 bg-zinc-50">
               <th className="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Alumno</th>
               <th className="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">DNI</th>
-              <th className="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Turno</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Celular</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Talla/Peso</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Uniforme</th>
+              <th className="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Apoderados</th>
               <th className="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Cara</th>
               <th className="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Estado</th>
               <th className="px-4 py-3" />
@@ -104,14 +92,14 @@ export function AlumnosCliente() {
             {loading ? (
               Array.from({ length: 5 }).map((_, i) => (
                 <tr key={i}>
-                  <td className="px-4 py-3" colSpan={6}>
+                  <td className="px-4 py-3" colSpan={9}>
                     <Skeleton className="h-8 w-full" />
                   </td>
                 </tr>
               ))
             ) : alumnos.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-12 text-center text-zinc-400 text-sm">
+                <td colSpan={9} className="px-4 py-12 text-center text-zinc-400 text-sm">
                   No se encontraron alumnos
                 </td>
               </tr>
@@ -137,12 +125,28 @@ export function AlumnosCliente() {
                     </div>
                   </td>
                   <td className="px-4 py-3 text-zinc-600 font-mono text-xs">{a.dni ?? '—'}</td>
+                  <td className="px-4 py-3 text-zinc-600 text-sm">{a.telefono ?? '—'}</td>
+                  <td className="px-4 py-3 text-zinc-600 text-sm">
+                    {a.talla || a.peso
+                      ? <span>{a.talla ? `${a.talla}cm` : '—'} / {a.peso ? `${a.peso}kg` : '—'}</span>
+                      : '—'}
+                  </td>
                   <td className="px-4 py-3">
-                    {a.turno ? (
-                      <Badge variant="outline" className="text-xs font-normal">
-                        {TURNO_LABEL[a.turno]}
-                      </Badge>
-                    ) : '—'}
+                    {a.talla_uniforme
+                      ? <Badge variant="outline" className="text-xs font-normal">{a.talla_uniforme}</Badge>
+                      : <span className="text-zinc-300 text-xs">—</span>}
+                  </td>
+                  <td className="px-4 py-3">
+                    {a.apoderados && a.apoderados.length > 0 ? (
+                      <div className="space-y-0.5">
+                        {a.apoderados.map(ap => (
+                          <div key={ap.id} className="text-xs">
+                            <span className="text-zinc-700 font-medium">{ap.nombre}</span>
+                            {ap.telefono && <span className="text-zinc-400 ml-1">{ap.telefono}</span>}
+                          </div>
+                        ))}
+                      </div>
+                    ) : <span className="text-zinc-300 text-xs">—</span>}
                   </td>
                   {/* Indicador cara registrada */}
                   <td className="px-4 py-3">

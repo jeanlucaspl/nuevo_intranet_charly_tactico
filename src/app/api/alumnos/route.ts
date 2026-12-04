@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
   const sb = createServerClient()
   let query = sb
     .from('alumnos')
-    .select('id, nombre, apellido, dni, turno, escuela, foto_url, activo, creado_en, face_embedding')
+    .select('id, nombre, apellido, dni, telefono, escuela, talla_uniforme, talla, peso, foto_url, activo, creado_en, face_embedding, apoderados(id, nombre, dni, telefono)')
     .order('apellido')
 
   if (activo !== 'todos') query = query.eq('activo', activo === 'true')
@@ -42,6 +42,8 @@ export async function POST(request: NextRequest) {
   const turno           = form.get('turno') as string | null
   const escuela         = form.get('escuela') as string | null
   const talla_uniforme  = form.get('talla_uniforme') as string | null
+  const talla           = form.get('talla') ? parseFloat(form.get('talla') as string) : null
+  const peso            = form.get('peso')  ? parseFloat(form.get('peso')  as string) : null
   const direccion       = form.get('direccion') as string | null
   const foto                = form.get('foto') as File | null
   const faceEmbeddingRaw    = form.get('face_embedding') as string | null
@@ -106,6 +108,8 @@ export async function POST(request: NextRequest) {
     turno:           turno || null,
     escuela:         escuela || null,
     talla_uniforme:  talla_uniforme || null,
+    talla:           talla,
+    peso:            peso,
     direccion:       direccion || null,
     foto_url,
     face_embedding,

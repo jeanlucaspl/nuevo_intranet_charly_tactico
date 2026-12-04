@@ -43,6 +43,7 @@ export function NuevoAlumnoForm() {
     telefono: '', telefono2: '', sexo: '',
     fecha_nacimiento: '', escuela: '',
     talla_uniforme: '', direccion: '',
+    talla: '', peso: '',
   })
 
   function set(field: string, value: string) {
@@ -348,6 +349,14 @@ export function NuevoAlumnoForm() {
                 ))}
               </SelectContent>
             </Select>
+          </div>
+          <div className="space-y-1.5">
+            <Label>Talla (cm)</Label>
+            <Input type="number" value={form.talla} onChange={e => set('talla', e.target.value)} placeholder="170" min={100} max={220} />
+          </div>
+          <div className="space-y-1.5">
+            <Label>Peso (kg)</Label>
+            <Input type="number" value={form.peso} onChange={e => set('peso', e.target.value)} placeholder="65" min={30} max={200} />
           </div>
         </div>
       </div>

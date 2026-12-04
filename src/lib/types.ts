@@ -39,6 +39,8 @@ export type Alumno = {
   fecha_nacimiento: string | null
   direccion: string | null
   talla_uniforme: string | null
+  talla: number | null       // altura en cm
+  peso: number | null        // peso en kg
   escuela: string | null
   turno: 'mañana' | 'tarde' | 'noche' | null
   ingreso_pnp: boolean
