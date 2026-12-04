@@ -62,24 +62,54 @@ export function CarnetViewer({ alumno }: Props) {
         }}
       >
 
-        {/* ── Marca de agua diagonal ── */}
+        {/* ── Fondo militar + marca de agua ── */}
         <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
           <defs>
-            <pattern id="wm" x="0" y="0" width="220" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
-              <text
-                x="10" y="50"
-                fill="#1a5c0a"
-                fillOpacity="0.07"
-                fontSize="13"
-                fontWeight="bold"
-                fontFamily="Arial, sans-serif"
-                letterSpacing="2"
-              >
+            {/* Patrón de líneas diagonales finas */}
+            <pattern id="diag" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <line x1="0" y1="6" x2="12" y2="6" stroke="#1a5c0a" strokeWidth="0.4" strokeOpacity="0.12"/>
+            </pattern>
+            {/* Patrón de puntos militares */}
+            <pattern id="dots" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+              <circle cx="9" cy="9" r="0.8" fill="#1a5c0a" fillOpacity="0.12"/>
+            </pattern>
+            {/* Marca de agua texto diagonal */}
+            <pattern id="wm" x="0" y="0" width="210" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+              <text x="5" y="48" fill="#1a5c0a" fillOpacity="0.08" fontSize="12" fontWeight="bold" fontFamily="Arial, sans-serif" letterSpacing="2">
                 CHARLY TÁCTICO TEDAX
               </text>
             </pattern>
           </defs>
+
+          {/* Capas de fondo: líneas diagonales + puntos */}
+          <rect width="642" height="405" fill="url(#diag)" />
+          <rect width="642" height="405" fill="url(#dots)" />
+
+          {/* Marca de agua texto */}
           <rect width="642" height="405" fill="url(#wm)" />
+
+          {/* Banda verde izquierda */}
+          <rect x="0" y="52" width="6" height="317" fill="#1a4a0a" fillOpacity="0.7"/>
+          {/* Banda verde derecha */}
+          <rect x="636" y="52" width="6" height="317" fill="#1a4a0a" fillOpacity="0.7"/>
+
+          {/* Estrellas militares de fondo grandes (marca de agua) */}
+          {/* estrella de 5 puntas como path centrado en distintos puntos */}
+          <g fillOpacity="0.04" fill="#1a5c0a">
+            {/* estrella grande centro-izq */}
+            <path transform="translate(110,228) scale(22)" d="M0,-1 L0.224,-0.309 L0.951,-0.309 L0.363,0.118 L0.588,0.809 L0,0.382 L-0.588,0.809 L-0.363,0.118 L-0.951,-0.309 L-0.224,-0.309 Z"/>
+            {/* estrella grande centro-der */}
+            <path transform="translate(500,200) scale(18)" d="M0,-1 L0.224,-0.309 L0.951,-0.309 L0.363,0.118 L0.588,0.809 L0,0.382 L-0.588,0.809 L-0.363,0.118 L-0.951,-0.309 L-0.224,-0.309 Z"/>
+            {/* estrella pequeña */}
+            <path transform="translate(380,310) scale(12)" d="M0,-1 L0.224,-0.309 L0.951,-0.309 L0.363,0.118 L0.588,0.809 L0,0.382 L-0.588,0.809 L-0.363,0.118 L-0.951,-0.309 L-0.224,-0.309 Z"/>
+          </g>
+
+          {/* Escudo fantasma central grande */}
+          <path
+            d="M321 80 L400 110 L400 200 Q400 270 321 300 Q242 270 242 200 L242 110 Z"
+            fill="#1a5c0a" fillOpacity="0.03" stroke="#1a5c0a" strokeOpacity="0.06" strokeWidth="1"
+          />
+          <text x="321" y="210" textAnchor="middle" fill="#1a5c0a" fillOpacity="0.05" fontSize="36" fontWeight="900" fontFamily="Arial, sans-serif">CT</text>
         </svg>
 
         {/* ── Adornos esquinas ── */}
