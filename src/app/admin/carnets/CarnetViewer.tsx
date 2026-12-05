@@ -16,7 +16,7 @@ function fmt(iso: string | null) {
 
 const ORO      = '#c8a800'
 const GRIS_LBL = '#777'
-const BANNER_H = 89   // px — banner 1926×265 → a 642px ancho ≈89px
+const BANNER_H = 100  // px — banner 1926×301 → a 642px ancho ≈100px
 const PW       = 190  // ancho panel izquierdo
 
 // ── label / valor helpers ──────────────────────────────────────────────────
