@@ -18,6 +18,7 @@ const V1 = '#071a03'   // verde muy oscuro
 const V2 = '#163d08'   // verde oscuro
 const V3 = '#1a5a08'   // verde medio
 const ORO = '#c8a800'
+const BANNER_H = 86    // alto del banner en px (1925×258 → 642px wide)
 
 export function CarnetViewer({ alumno }: Props) {
   const ref = useRef<HTMLDivElement>(null)
@@ -78,28 +79,21 @@ export function CarnetViewer({ alumno }: Props) {
         background: '#ffffff',
       }}>
 
-        {/* ════ HEADER ÚNICO full-width ════ */}
+        {/* ════ HEADER — banner institucional ════ */}
         <div style={{
-          position: 'absolute', top: 0, left: 0, right: 0, height: 48,
-          background: `linear-gradient(90deg, ${V1} 0%, ${V2} 45%, ${V1} 100%)`,
-          borderBottom: `3px solid ${ORO}`,
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '0 20px',
-          zIndex: 3,
+          position: 'absolute', top: 0, left: 0, right: 0, height: BANNER_H,
+          zIndex: 3, overflow: 'hidden',
         }}>
-          <div>
-            <div style={{ color: ORO, fontSize: 8.5, fontWeight: 700, letterSpacing: 2.5, lineHeight: 1.2 }}>ACADEMIA PRE-CADETES</div>
-            <div style={{ color: '#fff', fontSize: 14, fontWeight: 900, letterSpacing: 2.5 }}>CHARLY TÁCTICO TEDAX</div>
-          </div>
-          <div style={{ textAlign: 'right' }}>
-            <div style={{ color: ORO, fontSize: 9.5, fontWeight: 700, letterSpacing: 1 }}>TARAPOTO, PERÚ</div>
-            <div style={{ color: '#7aaa5a', fontSize: 7.5, letterSpacing: 1 }}>SAN MARTÍN</div>
-          </div>
+          <img
+            src="/banner_carnet.png"
+            alt="banner"
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
+          />
         </div>
 
         {/* ════ PANEL VERDE IZQUIERDO ════ */}
         <div style={{
-          position: 'absolute', top: 48, left: 0, width: PW, bottom: 32,
+          position: 'absolute', top: BANNER_H, left: 0, width: PW, bottom: 32,
           background: `linear-gradient(160deg, ${V1} 0%, ${V2} 40%, ${V3} 72%, ${V2} 100%)`,
           overflow: 'hidden',
           zIndex: 1,
@@ -160,7 +154,7 @@ export function CarnetViewer({ alumno }: Props) {
 
         {/* ════ LOGO marca de agua zona blanca ════ */}
         <div style={{
-          position: 'absolute', top: 48, left: PW, width: 642 - PW, bottom: 32,
+          position: 'absolute', top: BANNER_H, left: PW, width: 642 - PW, bottom: 32,
           display: 'flex', alignItems: 'center', justifyContent: 'flex-end', paddingRight: 16,
           pointerEvents: 'none', zIndex: 0,
         }}>
@@ -173,7 +167,7 @@ export function CarnetViewer({ alumno }: Props) {
 
         {/* ════ DATOS — panel derecho ════ */}
         <div style={{
-          position: 'absolute', top: 54, left: PW + 14, right: 12, bottom: 36,
+          position: 'absolute', top: BANNER_H + 6, left: PW + 14, right: 12, bottom: 36,
           display: 'flex', flexDirection: 'column', justifyContent: 'space-evenly',
           zIndex: 1,
         }}>
