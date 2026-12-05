@@ -64,8 +64,15 @@ function CarnetFrente({ alumno, fotoData }: { alumno: AlumnoConApoderados; fotoD
     <div style={{
       width: 642, height: 405, borderRadius: 10,
       fontFamily: 'Arial, sans-serif', position: 'relative',
-      boxShadow: '0 6px 28px rgba(0,0,0,0.3)', background: BG,
+      boxShadow: '0 6px 28px rgba(0,0,0,0.3)',
+      background: '#0a0c09',   /* oscuro — las esquinas redondeadas muestran esto (igual al banner) */
     }}>
+
+      {/* Fondo de zona de datos (blanco piedra, cubre área derecha debajo del banner) */}
+      <div style={{
+        position: 'absolute', top: BANNER_H, left: PW, right: 0, bottom: 32,
+        background: BG, zIndex: 0,
+      }} />
 
       {/* BANNER — esquinas redondeadas arriba */}
       <div style={{
@@ -245,8 +252,15 @@ function CarnetReverso() {
     <div style={{
       width: 642, height: 405, borderRadius: 10,
       fontFamily: 'Arial, sans-serif', position: 'relative',
-      boxShadow: '0 6px 28px rgba(0,0,0,0.3)', background: BG,
+      boxShadow: '0 6px 28px rgba(0,0,0,0.3)',
+      background: '#0a0c09',
     }}>
+
+      {/* Fondo de zona de datos */}
+      <div style={{
+        position: 'absolute', top: BANNER_H, left: 0, right: 0, bottom: 42,
+        background: BG, zIndex: 0,
+      }} />
 
       {/* BANNER */}
       <div style={{

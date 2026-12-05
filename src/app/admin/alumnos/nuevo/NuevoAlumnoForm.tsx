@@ -103,10 +103,10 @@ export function NuevoAlumnoForm() {
     setCamaraActiva(false)
   }
 
-  // Recorta cualquier ImageBitmap al ratio del carnet (166×196) y devuelve Blob
+  // Recorta cualquier ImageBitmap al ratio del carnet (166×165) y devuelve Blob
   async function cropCarnet(source: ImageBitmapSource): Promise<Blob> {
     const bitmap = await createImageBitmap(source)
-    const targetRatio = 166 / 196          // ancho/alto del contenedor en el carnet
+    const targetRatio = 166 / 165          // ancho/alto del contenedor en el carnet (casi cuadrado)
     const srcRatio    = bitmap.width / bitmap.height
     let sx = 0, sy = 0, sw = bitmap.width, sh = bitmap.height
     if (srcRatio > targetRatio) {
