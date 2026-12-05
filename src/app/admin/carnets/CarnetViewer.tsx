@@ -21,17 +21,21 @@ export function CarnetViewer({ alumno }: Props) {
   async function descargar() {
     if (!carnetRef.current) return
     setDownloading(true)
-    const html2canvas = (await import('html2canvas')).default
-    const canvas = await html2canvas(carnetRef.current, {
-      scale: 3,
-      useCORS: true,
-      backgroundColor: '#ffffff',
-    })
-    const link = document.createElement('a')
-    link.download = `carnet_${alumno.apellido}_${alumno.nombre}.png`.replace(/\s+/g, '_')
-    link.href = canvas.toDataURL('image/png')
-    link.click()
-    setDownloading(false)
+    try {
+      const { toPng } = await import('html-to-image')
+      const dataUrl = await toPng(carnetRef.current, {
+        pixelRatio: 3,
+        backgroundColor: '#ffffff',
+      })
+      const link = document.createElement('a')
+      link.download = `carnet_${alumno.apellido}_${alumno.nombre}.png`.replace(/\s+/g, '_')
+      link.href = dataUrl
+      link.click()
+    } catch (e) {
+      console.error('Error generando imagen:', e)
+    } finally {
+      setDownloading(false)
+    }
   }
 
   const nombreCompleto = `${alumno.apellido}, ${alumno.nombre}`
