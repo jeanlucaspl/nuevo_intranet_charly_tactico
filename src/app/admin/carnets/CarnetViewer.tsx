@@ -35,9 +35,9 @@ export function CarnetViewer({ alumno }: Props) {
   }
 
   const nombreCompleto = `${alumno.apellido}, ${alumno.nombre}`
-  const escuelaLabel = alumno.escuela === 'oficiales' ? 'Escuela de Oficiales PNP'
-    : alumno.escuela === 'suboficiales' ? 'Escuela de Suboficiales PNP'
-    : alumno.escuela ?? 'Postulante PNP'
+  const escuelaLabel = alumno.escuela === 'oficiales' ? 'Escuela de Oficiales — Charly Táctico Tedax'
+    : alumno.escuela === 'suboficiales' ? 'Escuela de Suboficiales — Charly Táctico Tedax'
+    : alumno.escuela ?? 'Charly Táctico Tedax'
 
   const cadeteLabel = alumno.sexo === 'F' ? 'CADETA' : 'CADETE'
   const apoderado = alumno.apoderados?.[0] ?? null
@@ -62,54 +62,42 @@ export function CarnetViewer({ alumno }: Props) {
         }}
       >
 
-        {/* ── Fondo militar + marca de agua ── */}
+        {/* ── Fondo tipo documento de seguridad ── */}
         <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
           <defs>
-            {/* Patrón de líneas diagonales finas */}
-            <pattern id="diag" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-              <line x1="0" y1="6" x2="12" y2="6" stroke="#1a5c0a" strokeWidth="0.4" strokeOpacity="0.12"/>
+            {/* Patrón guilloché: rombos encadenados (tipo DNI) */}
+            <pattern id="rombo" x="0" y="0" width="22" height="13" patternUnits="userSpaceOnUse">
+              <polygon points="11,1 21,6.5 11,12 1,6.5" fill="none" stroke="#1a7a0a" strokeWidth="0.55" strokeOpacity="0.28"/>
             </pattern>
-            {/* Patrón de puntos militares */}
-            <pattern id="dots" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
-              <circle cx="9" cy="9" r="0.8" fill="#1a5c0a" fillOpacity="0.12"/>
+            {/* Capa 2: rombos offset */}
+            <pattern id="rombo2" x="11" y="6.5" width="22" height="13" patternUnits="userSpaceOnUse">
+              <polygon points="11,1 21,6.5 11,12 1,6.5" fill="none" stroke="#b8980a" strokeWidth="0.4" strokeOpacity="0.18"/>
+            </pattern>
+            {/* Capa 3: círculos superpuestos (guilloché floral) */}
+            <pattern id="floral" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="10" cy="10" r="8" fill="none" stroke="#1a7a0a" strokeWidth="0.35" strokeOpacity="0.12"/>
+              <circle cx="0"  cy="0"  r="8" fill="none" stroke="#1a7a0a" strokeWidth="0.35" strokeOpacity="0.12"/>
+              <circle cx="20" cy="0"  r="8" fill="none" stroke="#1a7a0a" strokeWidth="0.35" strokeOpacity="0.12"/>
+              <circle cx="0"  cy="20" r="8" fill="none" stroke="#1a7a0a" strokeWidth="0.35" strokeOpacity="0.12"/>
+              <circle cx="20" cy="20" r="8" fill="none" stroke="#1a7a0a" strokeWidth="0.35" strokeOpacity="0.12"/>
             </pattern>
             {/* Marca de agua texto diagonal */}
-            <pattern id="wm" x="0" y="0" width="210" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
-              <text x="5" y="48" fill="#1a5c0a" fillOpacity="0.08" fontSize="12" fontWeight="bold" fontFamily="Arial, sans-serif" letterSpacing="2">
+            <pattern id="wm" x="0" y="0" width="200" height="100" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+              <text x="4" y="44" fill="#1a7a0a" fillOpacity="0.09" fontSize="11" fontWeight="bold" fontFamily="Arial, sans-serif" letterSpacing="2">
                 CHARLY TÁCTICO TEDAX
               </text>
             </pattern>
           </defs>
 
-          {/* Capas de fondo: líneas diagonales + puntos */}
-          <rect width="642" height="405" fill="url(#diag)" />
-          <rect width="642" height="405" fill="url(#dots)" />
-
-          {/* Marca de agua texto */}
+          {/* Capas superpuestas del patrón */}
+          <rect width="642" height="405" fill="url(#rombo)" />
+          <rect width="642" height="405" fill="url(#rombo2)" />
+          <rect width="642" height="405" fill="url(#floral)" />
           <rect width="642" height="405" fill="url(#wm)" />
 
-          {/* Banda verde izquierda */}
-          <rect x="0" y="52" width="6" height="317" fill="#1a4a0a" fillOpacity="0.7"/>
-          {/* Banda verde derecha */}
-          <rect x="636" y="52" width="6" height="317" fill="#1a4a0a" fillOpacity="0.7"/>
-
-          {/* Estrellas militares de fondo grandes (marca de agua) */}
-          {/* estrella de 5 puntas como path centrado en distintos puntos */}
-          <g fillOpacity="0.04" fill="#1a5c0a">
-            {/* estrella grande centro-izq */}
-            <path transform="translate(110,228) scale(22)" d="M0,-1 L0.224,-0.309 L0.951,-0.309 L0.363,0.118 L0.588,0.809 L0,0.382 L-0.588,0.809 L-0.363,0.118 L-0.951,-0.309 L-0.224,-0.309 Z"/>
-            {/* estrella grande centro-der */}
-            <path transform="translate(500,200) scale(18)" d="M0,-1 L0.224,-0.309 L0.951,-0.309 L0.363,0.118 L0.588,0.809 L0,0.382 L-0.588,0.809 L-0.363,0.118 L-0.951,-0.309 L-0.224,-0.309 Z"/>
-            {/* estrella pequeña */}
-            <path transform="translate(380,310) scale(12)" d="M0,-1 L0.224,-0.309 L0.951,-0.309 L0.363,0.118 L0.588,0.809 L0,0.382 L-0.588,0.809 L-0.363,0.118 L-0.951,-0.309 L-0.224,-0.309 Z"/>
-          </g>
-
-          {/* Escudo fantasma central grande */}
-          <path
-            d="M321 80 L400 110 L400 200 Q400 270 321 300 Q242 270 242 200 L242 110 Z"
-            fill="#1a5c0a" fillOpacity="0.03" stroke="#1a5c0a" strokeOpacity="0.06" strokeWidth="1"
-          />
-          <text x="321" y="210" textAnchor="middle" fill="#1a5c0a" fillOpacity="0.05" fontSize="36" fontWeight="900" fontFamily="Arial, sans-serif">CT</text>
+          {/* Bandas laterales verdes */}
+          <rect x="0"   y="52" width="5" height="317" fill="#1a4a0a" fillOpacity="0.65"/>
+          <rect x="637" y="52" width="5" height="317" fill="#1a4a0a" fillOpacity="0.65"/>
         </svg>
 
         {/* ── Adornos esquinas ── */}
