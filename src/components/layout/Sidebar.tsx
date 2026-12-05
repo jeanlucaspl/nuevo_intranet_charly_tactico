@@ -12,15 +12,17 @@ import {
   LogOut,
   GraduationCap,
   IdCard,
+  FileText,
 } from 'lucide-react'
 
 const NAV = [
-  { label: 'Dashboard',  href: '/admin',            icon: LayoutDashboard },
-  { label: 'Alumnos',    href: '/admin/alumnos',    icon: Users },
-  { label: 'Asistencia', href: '/admin/asistencia', icon: ClipboardCheck },
-  { label: 'Exámenes',   href: '/admin/examenes',   icon: BookOpen },
-  { label: 'Carnets',    href: '/admin/carnets',    icon: IdCard },
-  { label: 'Pagos',      href: '/admin/pagos',      icon: DollarSign },
+  { label: 'Dashboard',       href: '/admin',                   icon: LayoutDashboard },
+  { label: 'Alumnos',         href: '/admin/alumnos',           icon: Users },
+  { label: 'Asistencia',      href: '/admin/asistencia',        icon: ClipboardCheck },
+  { label: 'Exámenes',        href: '/admin/examenes',          icon: BookOpen },
+  { label: 'Pruebas Básicas', href: '/admin/pruebas-basicas',   icon: FileText },
+  { label: 'Carnets',         href: '/admin/carnets',           icon: IdCard },
+  { label: 'Pagos',           href: '/admin/pagos',             icon: DollarSign },
 ]
 
 export function Sidebar() {
