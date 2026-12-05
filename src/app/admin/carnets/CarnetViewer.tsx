@@ -167,7 +167,7 @@ export function CarnetViewer({ alumno }: Props) {
           <img
             src="/logo_charly.png"
             alt=""
-            style={{ width: 200, height: 'auto', opacity: 0.07 }}
+            style={{ width: 220, height: 'auto', opacity: 0.13 }}
           />
         </div>
 
