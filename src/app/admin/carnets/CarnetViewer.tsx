@@ -161,13 +161,13 @@ export function CarnetViewer({ alumno }: Props) {
         {/* ════ LOGO marca de agua zona blanca ════ */}
         <div style={{
           position: 'absolute', top: 48, left: PW, width: 642 - PW, bottom: 32,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          display: 'flex', alignItems: 'center', justifyContent: 'flex-end', paddingRight: 16,
           pointerEvents: 'none', zIndex: 0,
         }}>
           <img
             src="/logo_charly.png"
             alt=""
-            style={{ width: 220, height: 'auto', opacity: 0.13 }}
+            style={{ width: 220, height: 'auto', opacity: 0.20 }}
           />
         </div>
 
