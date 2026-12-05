@@ -22,6 +22,16 @@ const ORO = '#c8a800'
 export function CarnetViewer({ alumno }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const [downloading, setDownloading] = useState(false)
+  const [fotoData, setFotoData] = useState<string | null>(null)
+
+  // Pre-cargar foto como data URL para que html-to-image la capture sin CORS
+  useState(() => {
+    if (!alumno.foto_url) return
+    fetch(`/api/foto-proxy?url=${encodeURIComponent(alumno.foto_url)}`)
+      .then(r => r.blob())
+      .then(b => { const fr = new FileReader(); fr.onload = () => setFotoData(fr.result as string); fr.readAsDataURL(b) })
+      .catch(() => setFotoData(null))
+  })
 
   async function descargar() {
     if (!ref.current) return
@@ -121,10 +131,9 @@ export function CarnetViewer({ alumno }: Props) {
             border: `2px solid rgba(200,168,0,0.5)`,
             boxShadow: '0 3px 12px rgba(0,0,0,0.6)',
           }}>
-            {alumno.foto_url ? (
-              <img src={alumno.foto_url} alt="foto"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }}
-                crossOrigin="anonymous" />
+            {(fotoData || alumno.foto_url) ? (
+              <img src={fotoData ?? alumno.foto_url!} alt="foto"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }} />
             ) : (
               <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5a8a4a', fontSize: 11 }}>
                 SIN FOTO
