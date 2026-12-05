@@ -36,11 +36,14 @@ export async function PATCH(
   const { id } = await params
   const sb = createServerClient()
 
+  const now = new Date()
+  const horaStr = now.toTimeString().slice(0, 8)
+
   const { data, error } = await sb
     .from('bloques_asistencia')
     .update({
       cerrado: true,
-      hora_cierre: new Date().toISOString(),
+      hora_cierre: horaStr,
     })
     .eq('id', id)
     .select(`

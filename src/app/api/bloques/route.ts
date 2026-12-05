@@ -49,13 +49,15 @@ export async function POST(req: NextRequest) {
   const sb = createServerClient()
   const now = new Date()
   const hoy = now.toISOString().slice(0, 10)
+  // hora_apertura es tipo TIME en Postgres — solo HH:MM:SS
+  const horaStr = now.toTimeString().slice(0, 8)
 
   const { data, error } = await sb
     .from('bloques_asistencia')
     .insert({
       materia_id: body.materia_id,
       fecha: hoy,
-      hora_apertura: now.toISOString(),
+      hora_apertura: horaStr,
       cerrado: false,
     })
     .select(`

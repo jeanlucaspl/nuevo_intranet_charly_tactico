@@ -84,6 +84,7 @@ export function AsistenciaCliente() {
   const [materias, setMaterias]           = useState<Materia[]>([])
   const [bloquesHoy, setBloquesHoy]       = useState<BloqueConConteo[]>([])
   const [materiaSeleccionada, setMateriaSeleccionada] = useState<string>('')
+  const [errorAbriendo, setErrorAbriendo] = useState<string | null>(null)
   const [abriendo, setAbriendo]           = useState(false)
   const [mostrarSelector, setMostrarSelector] = useState(false)
 
@@ -271,20 +272,25 @@ export function AsistenciaCliente() {
   async function abrirBloque() {
     if (!materiaSeleccionada) return
     setAbriendo(true)
+    setErrorAbriendo(null)
     try {
       const res = await fetch('/api/bloques', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ materia_id: materiaSeleccionada }),
       })
-      if (!res.ok) return
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}))
+        setErrorAbriendo(err.error ?? `Error ${res.status}`)
+        return
+      }
       const bloque: BloqueConConteo = await res.json()
       setBloqueActivo({ ...bloque, total_presentes: 0 })
       setAsistentes([])
       setEstado('escaneando')
+      setMostrarSelector(false)
     } finally {
       setAbriendo(false)
-      setMostrarSelector(false)
     }
   }
 
@@ -331,6 +337,7 @@ export function AsistenciaCliente() {
     setScanOverlay(null)
     setCamError(null)
     setMateriaSeleccionada('')
+    setErrorAbriendo(null)
     setMostrarSelector(false)
     setEstado('sin_bloque')
   }
@@ -428,16 +435,20 @@ export function AsistenciaCliente() {
               <div className="flex items-center justify-between mb-1">
                 <p className="font-semibold text-sm text-white">Selecciona la materia</p>
                 <button
-                  onClick={() => { setMostrarSelector(false); setMateriaSeleccionada('') }}
+                  onClick={() => { setMostrarSelector(false); setMateriaSeleccionada(''); setErrorAbriendo(null) }}
                   className="text-zinc-500 hover:text-white"
                 >
                   <X className="size-4" />
                 </button>
               </div>
 
-              <Select value={materiaSeleccionada} onValueChange={(v) => { if (v) setMateriaSeleccionada(v) }}>
-                <SelectTrigger className="w-full h-10 bg-zinc-800 border-zinc-700 text-white data-placeholder:text-zinc-500">
-                  <SelectValue placeholder="Elegir materia..." />
+              <Select value={materiaSeleccionada} onValueChange={(v) => { if (v) { setMateriaSeleccionada(v); setErrorAbriendo(null) } }}>
+                <SelectTrigger className="w-full h-10 bg-zinc-800 border-zinc-700 text-white">
+                  <span className={materiaSeleccionada ? 'text-white' : 'text-zinc-500'}>
+                    {materiaSeleccionada
+                      ? (materias.find(m => m.id === materiaSeleccionada)?.nombre ?? 'Elegir materia...')
+                      : 'Elegir materia...'}
+                  </span>
                 </SelectTrigger>
                 <SelectContent>
                   {materias.map(m => (
@@ -447,6 +458,12 @@ export function AsistenciaCliente() {
                   ))}
                 </SelectContent>
               </Select>
+
+              {errorAbriendo && (
+                <p className="text-xs text-red-400 flex items-center gap-1">
+                  <AlertCircle className="size-3" /> {errorAbriendo}
+                </p>
+              )}
 
               <button
                 onClick={abrirBloque}
