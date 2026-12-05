@@ -158,23 +158,18 @@ export function CarnetViewer({ alumno }: Props) {
           </div>
         </div>
 
-        {/* ════ MARCA DE AGUA zona blanca ════ */}
-        <svg style={{ position: 'absolute', top: 48, left: PW, width: 642 - PW, height: 405 - 48 - 32, pointerEvents: 'none', zIndex: 0 }}>
-          <defs>
-            <linearGradient id="wmw" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%"   stopColor="#1a7a08" stopOpacity="0.05"/>
-              <stop offset="50%"  stopColor="#1a7a08" stopOpacity="0.09"/>
-              <stop offset="100%" stopColor="#1a7a08" stopOpacity="0.04"/>
-            </linearGradient>
-          </defs>
-          <g transform="rotate(-32, 220, 155)"
-             fontFamily="Arial Black, Arial, sans-serif"
-             fontWeight="900" fontSize="10" letterSpacing="2" fill="url(#wmw)">
-            {[-70,-100,-40,-80,-20,-90,-55,-110].map((x, i) => (
-              <text key={i} x={x} y={25 + i * 44}>CHARLY TÁCTICO TEDAX</text>
-            ))}
-          </g>
-        </svg>
+        {/* ════ LOGO marca de agua zona blanca ════ */}
+        <div style={{
+          position: 'absolute', top: 48, left: PW, width: 642 - PW, bottom: 32,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          pointerEvents: 'none', zIndex: 0,
+        }}>
+          <img
+            src="/logo_charly.png"
+            alt=""
+            style={{ width: 200, height: 'auto', opacity: 0.07 }}
+          />
+        </div>
 
         {/* ════ DATOS — panel derecho ════ */}
         <div style={{
@@ -195,9 +190,10 @@ export function CarnetViewer({ alumno }: Props) {
             <div>{lbl('CELULAR')}{val(alumno.telefono, true)}</div>
           </div>
 
-          {/* F.Nac + Postula */}
+          {/* F.Nac + Sexo + Postula */}
           <div style={{ display: 'flex', gap: 22 }}>
             <div>{lbl('F. NACIMIENTO')}{val(fmt(alumno.fecha_nacimiento))}</div>
+            <div>{lbl('SEXO')}{val(alumno.sexo === 'M' ? 'Masculino' : alumno.sexo === 'F' ? 'Femenino' : '—')}</div>
             <div>{lbl('POSTULA A')}{val(escuela)}</div>
           </div>
 
