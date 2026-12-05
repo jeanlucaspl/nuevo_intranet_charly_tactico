@@ -16,7 +16,7 @@ function fmt(iso: string | null) {
 
 const ORO      = '#c8a800'
 const GRIS_LBL = '#777'
-const BANNER_H = 100  // px — banner 1926×301 → a 642px ancho ≈100px
+const BANNER_H = 115  // px — banner 1926×345 → a 642px ancho ≈115px
 const PW       = 190  // ancho panel izquierdo
 
 // ── label / valor helpers ──────────────────────────────────────────────────
@@ -44,13 +44,16 @@ function CarnetFrente({ alumno, fotoData }: { alumno: AlumnoConApoderados; fotoD
 
   return (
     <div style={{
-      width: 642, height: 405, borderRadius: 10, overflow: 'hidden',
+      width: 642, height: 405, borderRadius: 10,
       fontFamily: 'Arial, sans-serif', position: 'relative',
       boxShadow: '0 6px 28px rgba(0,0,0,0.3)', background: '#fff',
     }}>
 
-      {/* BANNER */}
-      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: BANNER_H, zIndex: 3, overflow: 'hidden' }}>
+      {/* BANNER — esquinas redondeadas arriba, sin overflow:hidden en padre */}
+      <div style={{
+        position: 'absolute', top: 0, left: 0, right: 0, height: BANNER_H,
+        zIndex: 3, borderRadius: '10px 10px 0 0', overflow: 'hidden',
+      }}>
         <img src="/banner_carnet.png" alt="banner"
           style={{ width: '100%', height: '100%', objectFit: 'fill', display: 'block' }} />
       </div>
@@ -59,7 +62,7 @@ function CarnetFrente({ alumno, fotoData }: { alumno: AlumnoConApoderados; fotoD
       <div style={{
         position: 'absolute', top: BANNER_H, left: 0, width: PW, bottom: 32,
         background: '#fff', overflow: 'hidden', zIndex: 1,
-        borderRight: '1px solid #f0f0f0',
+        borderRight: '1px solid #f0f0f0', borderRadius: '0 0 0 10px',
       }}>
 
         {/* Marca de agua diagonal — texto */}
@@ -175,6 +178,7 @@ function CarnetFrente({ alumno, fotoData }: { alumno: AlumnoConApoderados; fotoD
       <div style={{
         position: 'absolute', bottom: 0, left: 0, right: 0, height: 32,
         background: '#fff', borderTop: `2px solid ${ORO}`,
+        borderRadius: '0 0 10px 10px',
         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, zIndex: 3,
       }}>
         <span style={{ color: ORO, fontSize: 7, opacity: 0.6 }}>✦</span>
@@ -199,13 +203,16 @@ function CarnetReverso() {
 
   return (
     <div style={{
-      width: 642, height: 405, borderRadius: 10, overflow: 'hidden',
+      width: 642, height: 405, borderRadius: 10,
       fontFamily: 'Arial, sans-serif', position: 'relative',
       boxShadow: '0 6px 28px rgba(0,0,0,0.3)', background: '#fff',
     }}>
 
-      {/* BANNER */}
-      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: BANNER_H, zIndex: 3, overflow: 'hidden' }}>
+      {/* BANNER — esquinas redondeadas arriba */}
+      <div style={{
+        position: 'absolute', top: 0, left: 0, right: 0, height: BANNER_H,
+        zIndex: 3, borderRadius: '10px 10px 0 0', overflow: 'hidden',
+      }}>
         <img src="/banner_carnet.png" alt="banner"
           style={{ width: '100%', height: '100%', objectFit: 'fill', display: 'block' }} />
       </div>
