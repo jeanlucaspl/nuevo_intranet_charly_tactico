@@ -39,9 +39,9 @@ export function CarnetViewer({ alumno }: Props) {
   }
 
   const nombreCompleto = `${alumno.apellido}, ${alumno.nombre}`
-  const escuelaLabel = alumno.escuela === 'oficiales' ? 'Escuela de Oficiales — Charly Táctico Tedax'
-    : alumno.escuela === 'suboficiales' ? 'Escuela de Suboficiales — Charly Táctico Tedax'
-    : alumno.escuela ?? 'Charly Táctico Tedax'
+  const escuelaLabel = alumno.escuela === 'oficiales' ? 'Escuela de Oficiales'
+    : alumno.escuela === 'suboficiales' ? 'Escuela de Suboficiales'
+    : alumno.escuela ?? '—'
 
   const cadeteLabel = alumno.sexo === 'F' ? 'CADETA' : 'CADETE'
   const apoderado = alumno.apoderados?.[0] ?? null
@@ -66,58 +66,48 @@ export function CarnetViewer({ alumno }: Props) {
         }}
       >
 
-        {/* ── Fondo tipo documento de seguridad ── */}
+        {/* ── Marca de agua cromada diagonal ── */}
         <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
           <defs>
-            {/* Patrón guilloché: rombos encadenados (tipo DNI) */}
-            <pattern id="rombo" x="0" y="0" width="22" height="13" patternUnits="userSpaceOnUse">
-              <polygon points="11,1 21,6.5 11,12 1,6.5" fill="none" stroke="#1a7a0a" strokeWidth="0.55" strokeOpacity="0.28"/>
-            </pattern>
-            {/* Capa 2: rombos offset */}
-            <pattern id="rombo2" x="11" y="6.5" width="22" height="13" patternUnits="userSpaceOnUse">
-              <polygon points="11,1 21,6.5 11,12 1,6.5" fill="none" stroke="#b8980a" strokeWidth="0.4" strokeOpacity="0.18"/>
-            </pattern>
-            {/* Capa 3: círculos superpuestos (guilloché floral) */}
-            <pattern id="floral" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-              <circle cx="10" cy="10" r="8" fill="none" stroke="#1a7a0a" strokeWidth="0.35" strokeOpacity="0.12"/>
-              <circle cx="0"  cy="0"  r="8" fill="none" stroke="#1a7a0a" strokeWidth="0.35" strokeOpacity="0.12"/>
-              <circle cx="20" cy="0"  r="8" fill="none" stroke="#1a7a0a" strokeWidth="0.35" strokeOpacity="0.12"/>
-              <circle cx="0"  cy="20" r="8" fill="none" stroke="#1a7a0a" strokeWidth="0.35" strokeOpacity="0.12"/>
-              <circle cx="20" cy="20" r="8" fill="none" stroke="#1a7a0a" strokeWidth="0.35" strokeOpacity="0.12"/>
-            </pattern>
-            {/* Marca de agua texto diagonal */}
-            <pattern id="wm" x="0" y="0" width="200" height="100" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
-              <text x="4" y="44" fill="#1a7a0a" fillOpacity="0.09" fontSize="11" fontWeight="bold" fontFamily="Arial, sans-serif" letterSpacing="2">
-                CHARLY TÁCTICO TEDAX
-              </text>
-            </pattern>
+            {/* Gradiente cromado: simula reflejo metálico */}
+            <linearGradient id="chrome1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%"   stopColor="#b8d4b0" stopOpacity="0.55"/>
+              <stop offset="30%"  stopColor="#4a8a40" stopOpacity="0.30"/>
+              <stop offset="50%"  stopColor="#d4edd0" stopOpacity="0.60"/>
+              <stop offset="70%"  stopColor="#3a7a30" stopOpacity="0.28"/>
+              <stop offset="100%" stopColor="#a0c89a" stopOpacity="0.50"/>
+            </linearGradient>
+            <linearGradient id="chrome2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%"   stopColor="#8ab888" stopOpacity="0.40"/>
+              <stop offset="40%"  stopColor="#e0f4dc" stopOpacity="0.65"/>
+              <stop offset="60%"  stopColor="#2a6a28" stopOpacity="0.22"/>
+              <stop offset="100%" stopColor="#c0dcc0" stopOpacity="0.45"/>
+            </linearGradient>
           </defs>
 
-          {/* Capas superpuestas del patrón */}
-          <rect width="642" height="405" fill="url(#rombo)" />
-          <rect width="642" height="405" fill="url(#rombo2)" />
-          <rect width="642" height="405" fill="url(#floral)" />
-          <rect width="642" height="405" fill="url(#wm)" />
-
-          {/* Bandas laterales verdes */}
-          <rect x="0"   y="52" width="5" height="317" fill="#1a4a0a" fillOpacity="0.65"/>
-          <rect x="637" y="52" width="5" height="317" fill="#1a4a0a" fillOpacity="0.65"/>
+          {/* Texto diagonal repetido — efecto marca de agua cromada */}
+          <g transform="rotate(-32, 321, 202)" fontFamily="Arial Black, Arial, sans-serif" fontWeight="900" fontSize="22" letterSpacing="3">
+            <text x="-80"  y="80"  fill="url(#chrome1)">CHARLY TÁCTICO TEDAX</text>
+            <text x="-140" y="130" fill="url(#chrome2)">CHARLY TÁCTICO TEDAX</text>
+            <text x="-20"  y="180" fill="url(#chrome1)">CHARLY TÁCTICO TEDAX</text>
+            <text x="-100" y="230" fill="url(#chrome2)">CHARLY TÁCTICO TEDAX</text>
+            <text x="-40"  y="280" fill="url(#chrome1)">CHARLY TÁCTICO TEDAX</text>
+            <text x="-120" y="330" fill="url(#chrome2)">CHARLY TÁCTICO TEDAX</text>
+            <text x="-10"  y="380" fill="url(#chrome1)">CHARLY TÁCTICO TEDAX</text>
+            <text x="-90"  y="430" fill="url(#chrome2)">CHARLY TÁCTICO TEDAX</text>
+          </g>
         </svg>
 
-        {/* ── Adornos esquinas ── */}
+        {/* ── Adornos esquinas (zona blanca) ── */}
         <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
-          {/* esquina sup-izq */}
-          <line x1="6" y1="52" x2="6" y2="18" stroke="#1a5c0a" strokeWidth="2.5"/>
-          <line x1="6" y1="18" x2="38" y2="18" stroke="#1a5c0a" strokeWidth="2.5"/>
-          {/* esquina sup-der */}
-          <line x1="636" y1="52" x2="636" y2="18" stroke="#1a5c0a" strokeWidth="2.5"/>
-          <line x1="636" y1="18" x2="604" y2="18" stroke="#1a5c0a" strokeWidth="2.5"/>
-          {/* esquina inf-izq */}
-          <line x1="6" y1="353" x2="6" y2="387" stroke="#1a5c0a" strokeWidth="2.5"/>
-          <line x1="6" y1="387" x2="38" y2="387" stroke="#1a5c0a" strokeWidth="2.5"/>
-          {/* esquina inf-der */}
-          <line x1="636" y1="353" x2="636" y2="387" stroke="#1a5c0a" strokeWidth="2.5"/>
-          <line x1="636" y1="387" x2="604" y2="387" stroke="#1a5c0a" strokeWidth="2.5"/>
+          <line x1="10" y1="55"  x2="10"  y2="20"  stroke="#1a5c0a" strokeWidth="2"/>
+          <line x1="10" y1="20"  x2="42"  y2="20"  stroke="#1a5c0a" strokeWidth="2"/>
+          <line x1="632" y1="55" x2="632" y2="20"  stroke="#1a5c0a" strokeWidth="2"/>
+          <line x1="632" y1="20" x2="600" y2="20"  stroke="#1a5c0a" strokeWidth="2"/>
+          <line x1="10" y1="348" x2="10"  y2="383" stroke="#1a5c0a" strokeWidth="2"/>
+          <line x1="10" y1="383" x2="42"  y2="383" stroke="#1a5c0a" strokeWidth="2"/>
+          <line x1="632" y1="348" x2="632" y2="383" stroke="#1a5c0a" strokeWidth="2"/>
+          <line x1="632" y1="383" x2="600" y2="383" stroke="#1a5c0a" strokeWidth="2"/>
         </svg>
 
         {/* ── Barra superior ── */}
