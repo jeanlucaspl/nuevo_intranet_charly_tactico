@@ -103,17 +103,37 @@ export function NuevoAlumnoForm() {
     setCamaraActiva(false)
   }
 
+  // Recorta cualquier ImageBitmap al ratio del carnet (166×196) y devuelve Blob
+  async function cropCarnet(source: ImageBitmapSource): Promise<Blob> {
+    const bitmap = await createImageBitmap(source)
+    const targetRatio = 166 / 196          // ancho/alto del contenedor en el carnet
+    const srcRatio    = bitmap.width / bitmap.height
+    let sx = 0, sy = 0, sw = bitmap.width, sh = bitmap.height
+    if (srcRatio > targetRatio) {
+      sw = Math.round(bitmap.height * targetRatio)
+      sx = Math.round((bitmap.width - sw) / 2)
+    } else {
+      sh = Math.round(bitmap.width / targetRatio)
+      sy = Math.round((bitmap.height - sh) / 3)   // centrado 1/3 desde arriba para favorecer la cara
+    }
+    const canvas = document.createElement('canvas')
+    canvas.width  = sw
+    canvas.height = sh
+    canvas.getContext('2d')!.drawImage(bitmap, sx, sy, sw, sh, 0, 0, sw, sh)
+    return new Promise(res => canvas.toBlob(b => res(b!), 'image/jpeg', 0.92))
+  }
+
   function capturar() {
     const video  = videoRef.current
     const canvas = canvasRef.current
     if (!video || !canvas) return
-
+    // Captura frame completo primero
     canvas.width  = video.videoWidth
     canvas.height = video.videoHeight
     canvas.getContext('2d')!.drawImage(video, 0, 0)
-
-    canvas.toBlob(blob => {
-      if (!blob) return
+    canvas.toBlob(async raw => {
+      if (!raw) return
+      const blob = await cropCarnet(raw)
       setFotoBlob(blob)
       setFotoPreview(URL.createObjectURL(blob))
       cerrarCamara()
@@ -123,13 +143,14 @@ export function NuevoAlumnoForm() {
 
   // ── Subir archivo ─────────────────────────────────────────
 
-  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+  async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     if (!file) return
-    setFotoBlob(file)
-    setFotoPreview(URL.createObjectURL(file))
+    const blob = await cropCarnet(file)
+    setFotoBlob(blob)
+    setFotoPreview(URL.createObjectURL(blob))
     setFaceStatus('idle')
-    verificarCara(file)
+    verificarCara(blob)
   }
 
   // ── Verificar cara contra el servidor Python ───────────────

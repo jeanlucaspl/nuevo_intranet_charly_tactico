@@ -133,7 +133,7 @@ export function CarnetViewer({ alumno }: Props) {
           }}>
             {(fotoData || alumno.foto_url) ? (
               <img src={fotoData ?? alumno.foto_url!} alt="foto"
-                style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center center' }} />
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }} />
             ) : (
               <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5a8a4a', fontSize: 11 }}>
                 SIN FOTO
