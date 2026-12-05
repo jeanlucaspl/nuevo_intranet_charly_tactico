@@ -14,29 +14,47 @@ function fmt(iso: string | null) {
   return `${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')}/${d.getUTCFullYear()}`
 }
 
-const ORO      = '#c8a800'
-const GRIS_LBL = '#777'
-const BANNER_H = 115  // px — banner 1926×345 → a 642px ancho ≈115px
+// ── Paleta táctica ────────────────────────────────────────────────────────
+const BG        = '#F5F6F2'   // fondo principal — blanco piedra suave
+const SIDEBAR   = '#E7EAE1'   // fondo columna foto — verde salvia claro
+const VERDE_OSC = '#1B2618'   // verde táctico oscuro (bordes, footer, títulos)
+const AMARILLO  = '#EAB308'   // amarillo institucional (acento)
+const TEXTO     = '#111827'   // texto principal
+const LABEL     = '#4B5563'   // etiquetas pequeñas
+const VERDE_BOT = '#15803D'   // verde bosque — precios
+
+const BANNER_H = 115  // px — banner 1926×345 a 642px ancho
 const PW       = 190  // ancho panel izquierdo
 
-// ── label / valor helpers ──────────────────────────────────────────────────
-
+// ── Helpers ───────────────────────────────────────────────────────────────
 const lbl = (txt: string) => (
-  <div style={{ color: GRIS_LBL, fontSize: 7, fontWeight: 700, letterSpacing: 1.8, marginBottom: 1 }}>{txt}</div>
+  <div style={{ color: LABEL, fontSize: 6.5, fontWeight: 700, letterSpacing: 1.8, marginBottom: 1,
+    textTransform: 'uppercase' }}>{txt}</div>
 )
 const val = (txt: string | number | null | undefined, mono = false) => (
-  <div style={{ color: '#111', fontSize: 12, fontWeight: 700,
-    fontFamily: mono ? 'monospace' : 'inherit', letterSpacing: mono ? 1.5 : 0.2 }}>
+  <div style={{ color: TEXTO, fontSize: 11.5, fontWeight: 700,
+    fontFamily: mono ? 'monospace' : 'inherit', letterSpacing: mono ? 1.2 : 0.2 }}>
     {txt ?? '—'}
   </div>
 )
 
-// ── FRENTE ─────────────────────────────────────────────────────────────────
+// ── Título de sección con barra de acento ─────────────────────────────────
+const SecTitle = ({ children }: { children: string }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 7 }}>
+    <div style={{ width: 3, height: 13, background: AMARILLO, borderRadius: 2, flexShrink: 0 }} />
+    <div style={{ color: VERDE_OSC, fontSize: 7.5, fontWeight: 900, letterSpacing: 1.8,
+      textTransform: 'uppercase' }}>{children}</div>
+  </div>
+)
+
+// ══════════════════════════════════════════════════════════════════════════
+// FRENTE
+// ══════════════════════════════════════════════════════════════════════════
 
 function CarnetFrente({ alumno, fotoData }: { alumno: AlumnoConApoderados; fotoData: string | null }) {
   const nombre    = `${alumno.apellido}, ${alumno.nombre}`
-  const escuela   = alumno.escuela === 'oficiales'    ? 'Escuela de Oficiales'
-                  : alumno.escuela === 'suboficiales' ? 'Escuela de Suboficiales'
+  const escuela   = alumno.escuela === 'oficiales'    ? 'Esc. de Oficiales'
+                  : alumno.escuela === 'suboficiales' ? 'Esc. de Suboficiales'
                   : alumno.escuela ?? '—'
   const cadete    = alumno.sexo === 'F' ? 'CADETA' : 'CADETE'
   const apo       = alumno.apoderados?.[0] ?? null
@@ -46,10 +64,10 @@ function CarnetFrente({ alumno, fotoData }: { alumno: AlumnoConApoderados; fotoD
     <div style={{
       width: 642, height: 405, borderRadius: 10,
       fontFamily: 'Arial, sans-serif', position: 'relative',
-      boxShadow: '0 6px 28px rgba(0,0,0,0.3)', background: '#fff',
+      boxShadow: '0 6px 28px rgba(0,0,0,0.3)', background: BG,
     }}>
 
-      {/* BANNER — esquinas redondeadas arriba, sin overflow:hidden en padre */}
+      {/* BANNER — esquinas redondeadas arriba */}
       <div style={{
         position: 'absolute', top: 0, left: 0, right: 0, height: BANNER_H,
         zIndex: 3, borderRadius: '10px 10px 0 0', overflow: 'hidden',
@@ -58,21 +76,22 @@ function CarnetFrente({ alumno, fotoData }: { alumno: AlumnoConApoderados; fotoD
           style={{ width: '100%', height: '100%', objectFit: 'fill', display: 'block' }} />
       </div>
 
-      {/* PANEL IZQUIERDO — blanco */}
+      {/* SIDEBAR IZQUIERDA — fondo salvia, toda la franja */}
       <div style={{
-        position: 'absolute', top: BANNER_H, left: 0, width: PW, bottom: 32,
-        background: '#fff', overflow: 'hidden', zIndex: 1,
-        borderRight: '1px solid #f0f0f0', borderRadius: '0 0 0 10px',
+        position: 'absolute', top: BANNER_H, left: 0, width: PW, bottom: 0,
+        background: SIDEBAR, overflow: 'hidden', zIndex: 1,
+        borderRight: `1px solid #cdd1c8`,
+        borderRadius: '0 0 0 10px',
       }}>
 
-        {/* Marca de agua diagonal — texto */}
+        {/* Marca de agua diagonal — texto en tono táctico */}
         <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
           <defs>
             <linearGradient id="wg" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%"   stopColor={ORO} stopOpacity="0.05"/>
-              <stop offset="48%"  stopColor={ORO} stopOpacity="0.18"/>
-              <stop offset="52%"  stopColor="#aaa" stopOpacity="0.14"/>
-              <stop offset="100%" stopColor={ORO} stopOpacity="0.04"/>
+              <stop offset="0%"   stopColor={VERDE_OSC} stopOpacity="0.04"/>
+              <stop offset="48%"  stopColor={VERDE_OSC} stopOpacity="0.14"/>
+              <stop offset="52%"  stopColor={AMARILLO}  stopOpacity="0.10"/>
+              <stop offset="100%" stopColor={VERDE_OSC} stopOpacity="0.04"/>
             </linearGradient>
           </defs>
           <g transform="rotate(-42, 95, 180)"
@@ -84,114 +103,135 @@ function CarnetFrente({ alumno, fotoData }: { alumno: AlumnoConApoderados; fotoD
           </g>
         </svg>
 
-        {/* Foto */}
+        {/* Foto — proporción 3:4, borde oliva sólido */}
         <div style={{
-          position: 'absolute', top: 14, left: 12, right: 12, height: 196,
-          borderRadius: 5, overflow: 'hidden', background: '#e8e8e8',
-          border: `2px solid ${ORO}99`, boxShadow: '0 2px 10px rgba(0,0,0,0.15)',
+          position: 'absolute', top: 10, left: 12, right: 12, height: 165,
+          borderRadius: 6, overflow: 'hidden', background: '#d0d4cc',
+          border: `2px solid ${VERDE_OSC}`,
         }}>
           {(fotoData || alumno.foto_url) ? (
             <img src={fotoData ?? alumno.foto_url!} alt="foto"
               style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }} />
           ) : (
             <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center',
-              justifyContent: 'center', color: '#aaa', fontSize: 11 }}>SIN FOTO</div>
+              justifyContent: 'center', color: '#888', fontSize: 10 }}>SIN FOTO</div>
           )}
         </div>
 
-        {/* Badge CADETE */}
+        {/* Badge CADETE — verde oscuro con amarillo vibrante (eco del banner) */}
         <div style={{
-          position: 'absolute', top: 222, left: 12, right: 12, height: 22,
-          background: `linear-gradient(90deg, ${ORO} 0%, #e0c000 50%, ${ORO} 100%)`,
+          position: 'absolute', top: 183, left: 12, right: 12, height: 20,
+          background: VERDE_OSC,
           borderRadius: 3, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          border: `1px solid ${AMARILLO}44`,
         }}>
-          <span style={{ color: '#000', fontSize: 10, fontWeight: 900, letterSpacing: 2 }}>{cadete}</span>
+          <span style={{ color: '#FACC15', fontSize: 9.5, fontWeight: 900, letterSpacing: 2.5 }}>{cadete}</span>
         </div>
 
-        {/* Matrícula */}
-        <div style={{ position: 'absolute', top: 252, left: 0, right: 0, textAlign: 'center' }}>
-          <div style={{ color: `${ORO}99`, fontSize: 7, letterSpacing: 1, marginBottom: 3 }}>N° MATRÍCULA</div>
-          <div style={{ color: '#333', fontSize: 9, fontWeight: 900, fontFamily: 'monospace', letterSpacing: 1.5 }}>{matricula}</div>
+        {/* Matrícula — caja estilo número de serie */}
+        <div style={{ position: 'absolute', top: 212, left: 10, right: 10 }}>
+          <div style={{ color: LABEL, fontSize: 6.5, letterSpacing: 1.5, fontWeight: 700,
+            textTransform: 'uppercase', textAlign: 'center', marginBottom: 4 }}>N° Matrícula</div>
+          <div style={{
+            background: BG, border: `1.5px dashed ${VERDE_OSC}66`,
+            borderRadius: 4, padding: '3px 6px', textAlign: 'center',
+          }}>
+            <div style={{ color: VERDE_OSC, fontSize: 9, fontWeight: 900,
+              fontFamily: 'monospace', letterSpacing: 1.5 }}>{matricula}</div>
+          </div>
         </div>
       </div>
 
-      {/* DATOS — panel derecho, fondo blanco */}
+      {/* ZONA DATOS — escudo como marca de agua central */}
       <div style={{
-        position: 'absolute', top: BANNER_H + 6, left: PW + 14, right: 12, bottom: 36,
+        position: 'absolute', top: BANNER_H, left: PW, right: 0, bottom: 0,
+        display: 'flex', alignItems: 'center', justifyContent: 'flex-end',
+        paddingRight: 10, pointerEvents: 'none', zIndex: 0,
+      }}>
+        <img src="/logo_charly.png" alt=""
+          style={{ width: 170, height: 'auto', opacity: 0.06 }} />
+      </div>
+
+      {/* DATOS */}
+      <div style={{
+        position: 'absolute', top: BANNER_H + 8, left: PW + 12, right: 10, bottom: 36,
         display: 'flex', flexDirection: 'column', justifyContent: 'space-evenly', zIndex: 1,
       }}>
+
         {/* Nombre */}
-        <div style={{ paddingBottom: 6, borderBottom: '1px solid #ececec' }}>
-          {lbl('APELLIDOS Y NOMBRES')}
-          <div style={{ color: '#111', fontSize: 14.5, fontWeight: 900, lineHeight: 1.15 }}>{nombre}</div>
+        <div style={{ paddingBottom: 5, borderBottom: `1px solid #d1d5c8` }}>
+          {lbl('Apellidos y Nombres')}
+          <div style={{ color: TEXTO, fontSize: 13.5, fontWeight: 900, lineHeight: 1.15 }}>{nombre}</div>
         </div>
 
         {/* DNI + Celular */}
-        <div style={{ display: 'flex', gap: 22 }}>
+        <div style={{ display: 'flex', gap: 20 }}>
           <div>{lbl('DNI')}{val(alumno.dni, true)}</div>
-          <div>{lbl('CELULAR')}{val(alumno.telefono, true)}</div>
+          <div>{lbl('Celular')}{val(alumno.telefono, true)}</div>
         </div>
 
         {/* F.Nac + Sexo + Postula */}
-        <div style={{ display: 'flex', gap: 22 }}>
-          <div>{lbl('F. NACIMIENTO')}{val(fmt(alumno.fecha_nacimiento))}</div>
-          <div>{lbl('SEXO')}{val(alumno.sexo === 'M' ? 'Masculino' : alumno.sexo === 'F' ? 'Femenino' : '—')}</div>
-          <div>{lbl('POSTULA A')}{val(escuela)}</div>
+        <div style={{ display: 'flex', gap: 16 }}>
+          <div>{lbl('F. Nacimiento')}{val(fmt(alumno.fecha_nacimiento))}</div>
+          <div>{lbl('Sexo')}{val(alumno.sexo === 'M' ? 'Masculino' : alumno.sexo === 'F' ? 'Femenino' : '—')}</div>
+          <div>{lbl('Postula a')}{val(escuela)}</div>
         </div>
 
         {/* Talla + Peso + Fecha alta */}
-        <div style={{ display: 'flex', gap: 22 }}>
-          <div>{lbl('TALLA')}{val(alumno.talla ? `${alumno.talla} cm` : null)}</div>
-          <div>{lbl('PESO')}{val(alumno.peso ? `${alumno.peso} kg` : null)}</div>
-          <div>{lbl('FECHA DE ALTA')}{val(fmt(alumno.creado_en))}</div>
+        <div style={{ display: 'flex', gap: 20 }}>
+          <div>{lbl('Talla')}{val(alumno.talla ? `${alumno.talla} cm` : null)}</div>
+          <div>{lbl('Peso')}{val(alumno.peso ? `${alumno.peso} kg` : null)}</div>
+          <div>{lbl('Fecha de alta')}{val(fmt(alumno.creado_en))}</div>
         </div>
 
         {/* Separador */}
-        <div style={{ height: 1, background: `linear-gradient(to right, ${ORO}44, #ececec)` }} />
+        <div style={{ height: 1, background: `linear-gradient(to right, ${AMARILLO}55, transparent)` }} />
 
         {/* Apoderado */}
         <div>
-          {lbl('APODERADO')}
+          {lbl('Apoderado')}
           {apo ? (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 20px', marginTop: 1 }}>
-              <div style={{ color: '#111', fontSize: 12, fontWeight: 700, width: '100%' }}>{apo.nombre}</div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 18px', marginTop: 1 }}>
+              <div style={{ color: TEXTO, fontSize: 11.5, fontWeight: 700, width: '100%' }}>{apo.nombre}</div>
               {apo.dni && (
                 <div>
-                  <div style={{ color: GRIS_LBL, fontSize: 6.5, fontWeight: 700, letterSpacing: 1.5 }}>DNI APO.</div>
-                  <div style={{ color: '#333', fontSize: 11, fontFamily: 'monospace', letterSpacing: 1.5 }}>{apo.dni}</div>
+                  {lbl('DNI Apo.')}
+                  <div style={{ color: TEXTO, fontSize: 10.5, fontFamily: 'monospace', letterSpacing: 1.2 }}>{apo.dni}</div>
                 </div>
               )}
               {apo.telefono && (
                 <div>
-                  <div style={{ color: GRIS_LBL, fontSize: 6.5, fontWeight: 700, letterSpacing: 1.5 }}>CELULAR APO.</div>
-                  <div style={{ color: '#333', fontSize: 11, fontFamily: 'monospace', letterSpacing: 1 }}>{apo.telefono}</div>
+                  {lbl('Cel. Apo.')}
+                  <div style={{ color: TEXTO, fontSize: 10.5, fontFamily: 'monospace' }}>{apo.telefono}</div>
                 </div>
               )}
             </div>
           ) : (
-            <div style={{ color: '#ccc', fontSize: 11 }}>—</div>
+            <div style={{ color: '#aaa', fontSize: 10 }}>—</div>
           )}
         </div>
       </div>
 
-      {/* FOOTER */}
+      {/* FOOTER — franja sólida oscura */}
       <div style={{
         position: 'absolute', bottom: 0, left: 0, right: 0, height: 32,
-        background: '#fff', borderTop: `2px solid ${ORO}`,
+        background: VERDE_OSC, borderTop: `2px solid ${AMARILLO}`,
         borderRadius: '0 0 10px 10px',
         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, zIndex: 3,
       }}>
-        <span style={{ color: ORO, fontSize: 7, opacity: 0.6 }}>✦</span>
-        <span style={{ color: '#333', fontSize: 8.5, fontWeight: 700, letterSpacing: 2 }}>
+        <span style={{ color: AMARILLO, fontSize: 7, opacity: 0.7 }}>✦</span>
+        <span style={{ color: '#fff', fontSize: 8.5, fontWeight: 700, letterSpacing: 2 }}>
           &ldquo; EL PRIMER ERROR ES EL ÚLTIMO &rdquo;
         </span>
-        <span style={{ color: ORO, fontSize: 7, opacity: 0.6 }}>✦</span>
+        <span style={{ color: AMARILLO, fontSize: 7, opacity: 0.7 }}>✦</span>
       </div>
     </div>
   )
 }
 
-// ── REVERSO ────────────────────────────────────────────────────────────────
+// ══════════════════════════════════════════════════════════════════════════
+// REVERSO
+// ══════════════════════════════════════════════════════════════════════════
 
 function CarnetReverso() {
   const horarios = [
@@ -205,10 +245,10 @@ function CarnetReverso() {
     <div style={{
       width: 642, height: 405, borderRadius: 10,
       fontFamily: 'Arial, sans-serif', position: 'relative',
-      boxShadow: '0 6px 28px rgba(0,0,0,0.3)', background: '#fff',
+      boxShadow: '0 6px 28px rgba(0,0,0,0.3)', background: BG,
     }}>
 
-      {/* BANNER — esquinas redondeadas arriba */}
+      {/* BANNER */}
       <div style={{
         position: 'absolute', top: 0, left: 0, right: 0, height: BANNER_H,
         zIndex: 3, borderRadius: '10px 10px 0 0', overflow: 'hidden',
@@ -217,98 +257,104 @@ function CarnetReverso() {
           style={{ width: '100%', height: '100%', objectFit: 'fill', display: 'block' }} />
       </div>
 
-      {/* Marca de agua diagonal en zona blanca */}
-      <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 1 }}>
-        <defs>
-          <linearGradient id="wg2" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%"   stopColor={ORO} stopOpacity="0.04"/>
-            <stop offset="50%"  stopColor={ORO} stopOpacity="0.12"/>
-            <stop offset="100%" stopColor={ORO} stopOpacity="0.04"/>
-          </linearGradient>
-        </defs>
-        <g transform="rotate(-28, 321, 202)"
-           fontFamily="Arial Black, Arial, sans-serif"
-           fontWeight="900" fontSize="13" letterSpacing="2" fill="url(#wg2)">
-          {[-60,-20,20,60,100,140,180].map((x, i) => (
-            <text key={i} x={x} y={80 + i * 48}>CHARLY TÁCTICO TEDAX</text>
-          ))}
-        </g>
-      </svg>
+      {/* Escudo marca de agua central */}
+      <div style={{
+        position: 'absolute', top: BANNER_H, left: 0, right: 0, bottom: 0,
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        pointerEvents: 'none', zIndex: 0,
+      }}>
+        <img src="/logo_charly.png" alt=""
+          style={{ width: 200, height: 'auto', opacity: 0.06, filter: 'grayscale(100%)' }} />
+      </div>
 
       {/* CONTENIDO */}
       <div style={{
-        position: 'absolute', top: BANNER_H + 10, left: 0, right: 0, bottom: 38,
-        display: 'flex', flexDirection: 'row', zIndex: 2, padding: '0 20px', gap: 16,
+        position: 'absolute', top: BANNER_H + 10, left: 0, right: 0, bottom: 42,
+        display: 'flex', flexDirection: 'row', zIndex: 2, padding: '0 18px', gap: 14,
       }}>
 
-        {/* Columna izquierda — Inversión + Emergencias */}
+        {/* Columna izquierda */}
         <div style={{
           flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-          paddingRight: 12, borderRight: `1px solid ${ORO}44`,
+          paddingRight: 12, borderRight: `1px solid #cdd1c8`,
         }}>
           <div>
-            <div style={{ color: ORO, fontSize: 7.5, fontWeight: 900, letterSpacing: 2,
-              textTransform: 'uppercase', marginBottom: 7 }}>Inversión en tu futuro</div>
+            <SecTitle>Inversión en tu futuro</SecTitle>
 
-            <div style={{ marginBottom: 7 }}>
-              <div style={{ color: '#111', fontSize: 10.5, fontWeight: 700, marginBottom: 1 }}>
-                Matrícula: <span style={{ color: ORO }}>S/ 200.00</span>
+            <div style={{ marginBottom: 8 }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
+                <span style={{ color: TEXTO, fontSize: 10, fontWeight: 700 }}>Matrícula:</span>
+                <span style={{ color: VERDE_BOT, fontSize: 11.5, fontWeight: 900 }}>S/ 200.00</span>
               </div>
-              <div style={{ color: '#666', fontSize: 8, lineHeight: 1.4 }}>
-                Plan académico oficial (libros){'\n'}+ uniforme reglamentario
+              <div style={{ color: LABEL, fontSize: 8, lineHeight: 1.4 }}>
+                Plan académico oficial (libros) + uniforme reglamentario
               </div>
             </div>
 
             <div style={{ marginBottom: 10 }}>
-              <div style={{ color: '#111', fontSize: 10.5, fontWeight: 700, marginBottom: 1 }}>
-                Mensualidad: <span style={{ color: ORO }}>S/ 300.00</span>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
+                <span style={{ color: TEXTO, fontSize: 10, fontWeight: 700 }}>Mensualidad:</span>
+                <span style={{ color: VERDE_BOT, fontSize: 11.5, fontWeight: 900 }}>S/ 300.00</span>
               </div>
-              <div style={{ color: '#666', fontSize: 8, lineHeight: 1.4 }}>
+              <div style={{ color: LABEL, fontSize: 8, lineHeight: 1.4 }}>
                 Acceso a los tres turnos de instrucción
               </div>
             </div>
 
-            {/* Dirección */}
-            <div style={{ padding: '5px 7px', borderRadius: 4,
-              background: `${ORO}11`, border: `1px solid ${ORO}33` }}>
-              <div style={{ color: GRIS_LBL, fontSize: 7, fontWeight: 700, letterSpacing: 1.2, marginBottom: 1 }}>UBICACIÓN</div>
-              <div style={{ color: '#222', fontSize: 8.5, lineHeight: 1.4 }}>
-                Av. Túpac Amaru 187, 9 de Abril
+            {/* Ubicación */}
+            <div style={{
+              padding: '5px 8px', borderRadius: 4,
+              background: '#fff', border: `1px solid #cdd1c8`,
+              display: 'flex', gap: 5, alignItems: 'flex-start',
+            }}>
+              <span style={{ fontSize: 11, lineHeight: 1 }}>📍</span>
+              <div>
+                <div style={{ color: LABEL, fontSize: 6.5, fontWeight: 700, letterSpacing: 1.2,
+                  textTransform: 'uppercase', marginBottom: 1 }}>Ubicación</div>
+                <div style={{ color: TEXTO, fontSize: 8.5, lineHeight: 1.4 }}>
+                  Av. Túpac Amaru 187, 9 de Abril
+                </div>
               </div>
             </div>
           </div>
 
           {/* Emergencias */}
-          <div style={{ padding: '5px 7px', borderRadius: 4,
-            background: '#fff5f5', border: '1px solid #ffcccc' }}>
-            <div style={{ color: '#c0392b', fontSize: 7, fontWeight: 900, letterSpacing: 1.5,
-              textTransform: 'uppercase', marginBottom: 2 }}>Emergencias — Comunicarse</div>
-            <div style={{ color: '#111', fontSize: 10, fontWeight: 700, fontFamily: 'monospace', letterSpacing: 1 }}>
+          <div style={{
+            padding: '5px 8px', borderRadius: 4,
+            background: '#FEF2F2', border: `1.5px solid #FCA5A5`,
+          }}>
+            <div style={{ color: '#B91C1C', fontSize: 7, fontWeight: 900, letterSpacing: 1.5,
+              textTransform: 'uppercase', marginBottom: 2 }}>⚠ Emergencias — Comunicarse</div>
+            <div style={{ color: TEXTO, fontSize: 10.5, fontWeight: 800,
+              fontFamily: 'monospace', letterSpacing: 0.8 }}>
               929 787 678  ·  997 731 007
             </div>
           </div>
         </div>
 
-        {/* Columna derecha — Horarios + Frase */}
+        {/* Columna derecha */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
-            <div style={{ color: ORO, fontSize: 7.5, fontWeight: 900, letterSpacing: 2,
-              textTransform: 'uppercase', marginBottom: 7 }}>Horarios de instrucción</div>
+            <SecTitle>Horarios de instrucción</SecTitle>
 
             {horarios.map(({ turno, hora }) => (
               <div key={turno} style={{
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                padding: '4px 0', borderBottom: '1px solid #f0f0f0',
+                padding: '4.5px 0', borderBottom: `1px solid #d1d5c8`,
               }}>
-                <div style={{ color: '#333', fontSize: 9.5, fontWeight: 600 }}>{turno}</div>
-                <div style={{ color: '#111', fontSize: 9, fontFamily: 'monospace', letterSpacing: 0.5 }}>{hora}</div>
+                <div style={{ color: TEXTO, fontSize: 9.5, fontWeight: 600 }}>{turno}</div>
+                <div style={{ color: VERDE_OSC, fontSize: 9, fontFamily: 'monospace',
+                  fontWeight: 700, letterSpacing: 0.3 }}>{hora}</div>
               </div>
             ))}
           </div>
 
-          {/* Frase institucional */}
-          <div style={{ textAlign: 'center', padding: '6px 2px' }}>
-            <div style={{ color: `${ORO}cc`, fontSize: 7.5, fontStyle: 'italic', lineHeight: 1.5 }}>
+          {/* Frase */}
+          <div style={{
+            textAlign: 'center', padding: '5px 4px',
+            borderTop: `1px solid #d1d5c8`, marginTop: 4,
+          }}>
+            <div style={{ color: LABEL, fontSize: 7.5, fontStyle: 'italic', lineHeight: 1.5 }}>
               &ldquo;Forjamos tu camino hacia la vocación policial.
               Tu primera formación, nuestro mayor compromiso.&rdquo;
             </div>
@@ -318,15 +364,16 @@ function CarnetReverso() {
 
       {/* FOOTER */}
       <div style={{
-        position: 'absolute', bottom: 0, left: 0, right: 0, height: 38,
-        background: '#fff', borderTop: `2px solid ${ORO}`,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        flexDirection: 'column', gap: 1, zIndex: 3,
+        position: 'absolute', bottom: 0, left: 0, right: 0, height: 42,
+        background: VERDE_OSC, borderTop: `2px solid ${AMARILLO}`,
+        borderRadius: '0 0 10px 10px',
+        display: 'flex', flexDirection: 'column',
+        alignItems: 'center', justifyContent: 'center', gap: 1, zIndex: 3,
       }}>
-        <span style={{ color: '#111', fontSize: 9, fontWeight: 900, letterSpacing: 1.5, textTransform: 'uppercase' }}>
-          Academia Pre Cadetes Charly Táctico Tedax
+        <span style={{ color: '#fff', fontSize: 9, fontWeight: 900, letterSpacing: 1.5 }}>
+          ACADEMIA PRE CADETES CHARLY TÁCTICO TEDAX
         </span>
-        <span style={{ color: GRIS_LBL, fontSize: 7, letterSpacing: 1 }}>
+        <span style={{ color: `${AMARILLO}cc`, fontSize: 7, letterSpacing: 1 }}>
           Tarapoto · San Martín · Perú
         </span>
       </div>
@@ -334,7 +381,9 @@ function CarnetReverso() {
   )
 }
 
-// ── Componente principal ────────────────────────────────────────────────────
+// ══════════════════════════════════════════════════════════════════════════
+// COMPONENTE PRINCIPAL
+// ══════════════════════════════════════════════════════════════════════════
 
 export function CarnetViewer({ alumno }: Props) {
   const frenteRef  = useRef<HTMLDivElement>(null)
@@ -356,7 +405,7 @@ export function CarnetViewer({ alumno }: Props) {
     setDownloading(lado)
     try {
       const { toPng } = await import('html-to-image')
-      const url = await toPng(ref.current, { pixelRatio: 3, backgroundColor: '#ffffff' })
+      const url = await toPng(ref.current, { pixelRatio: 3, backgroundColor: BG })
       const a = document.createElement('a')
       a.download = `carnet_${lado}_${alumno.apellido}_${alumno.nombre}.png`.replace(/\s+/g, '_')
       a.href = url
