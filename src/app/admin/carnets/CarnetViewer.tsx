@@ -62,10 +62,10 @@ function CarnetFrente({ alumno, fotoData }: { alumno: AlumnoConApoderados; fotoD
 
   return (
     <div style={{
-      width: 642, height: 405, borderRadius: 10,
+      width: 642, height: 405, borderRadius: 10, overflow: 'hidden',
       fontFamily: 'Arial, sans-serif', position: 'relative',
       boxShadow: '0 6px 28px rgba(0,0,0,0.3)',
-      background: '#0a0c09',   /* oscuro — las esquinas redondeadas muestran esto (igual al banner) */
+      background: '#0a0c09',
     }}>
 
       {/* Fondo de zona de datos (blanco piedra, cubre área derecha debajo del banner) */}
@@ -74,10 +74,10 @@ function CarnetFrente({ alumno, fotoData }: { alumno: AlumnoConApoderados; fotoD
         background: BG, zIndex: 0,
       }} />
 
-      {/* BANNER — esquinas redondeadas arriba */}
+      {/* BANNER — sin borderRadius propio, el parent con overflow:hidden hace el clip */}
       <div style={{
         position: 'absolute', top: 0, left: 0, right: 0, height: BANNER_H,
-        zIndex: 3, borderRadius: '10px 10px 0 0', overflow: 'hidden',
+        zIndex: 3,
       }}>
         <img src="/banner_carnet.png" alt="banner"
           style={{ width: '100%', height: '100%', objectFit: 'fill', display: 'block' }} />
@@ -250,7 +250,7 @@ function CarnetReverso() {
 
   return (
     <div style={{
-      width: 642, height: 405, borderRadius: 10,
+      width: 642, height: 405, borderRadius: 10, overflow: 'hidden',
       fontFamily: 'Arial, sans-serif', position: 'relative',
       boxShadow: '0 6px 28px rgba(0,0,0,0.3)',
       background: '#0a0c09',
@@ -265,7 +265,7 @@ function CarnetReverso() {
       {/* BANNER */}
       <div style={{
         position: 'absolute', top: 0, left: 0, right: 0, height: BANNER_H,
-        zIndex: 3, borderRadius: '10px 10px 0 0', overflow: 'hidden',
+        zIndex: 3,
       }}>
         <img src="/banner_carnet.png" alt="banner"
           style={{ width: '100%', height: '100%', objectFit: 'fill', display: 'block' }} />
