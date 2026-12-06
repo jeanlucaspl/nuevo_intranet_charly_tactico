@@ -62,7 +62,7 @@ function CarnetFrente({ alumno, fotoData }: { alumno: AlumnoConApoderados; fotoD
 
   return (
     <div style={{
-      width: 642, height: 405, borderRadius: 10, overflow: 'hidden',
+      width: 642, height: 405, borderRadius: 0, overflow: 'hidden',
       fontFamily: 'Arial, sans-serif', position: 'relative',
       boxShadow: '0 6px 28px rgba(0,0,0,0.3)',
       background: '#0a0c09',
@@ -250,7 +250,7 @@ function CarnetReverso() {
 
   return (
     <div style={{
-      width: 642, height: 405, borderRadius: 10, overflow: 'hidden',
+      width: 642, height: 405, borderRadius: 0, overflow: 'hidden',
       fontFamily: 'Arial, sans-serif', position: 'relative',
       boxShadow: '0 6px 28px rgba(0,0,0,0.3)',
       background: '#0a0c09',
